@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import Analytics from '@vercel/analytics/astro';
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/archivo';
 import '@fontsource/space-mono';
@@ -111,6 +112,7 @@ const personSchema = {
     <MusicToggle />
     <GrainOverlay />
     <Cursor />
+    <Analytics />
     <script>
       import '../scripts/animations';
     </script>
