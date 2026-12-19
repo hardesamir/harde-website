@@ -1,10 +1,17 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { resolveImage } from '../utils/images';
 import { pressGroups, itemsInGroup, formatPressDate } from '../utils/press';
 
-const still = resolveImage('/src/assets/gallery/photo_18_2025-07-17_17-56-25.jpg');
+import mainPoster from '../assets/posters/sara_chalk.jpg';
+import wallPoster from '../assets/posters/sara.jpg';
+import fifdhPoster from '../assets/posters/sara_fifdh.jpg';
+
+const posters = [
+  { src: mainPoster, label: 'Official poster', alt: 'Sara official poster — Sara sits on cracked asphalt, painting a leg in chalk, the title SARA written above her. Director Harde Samir; producers Elaheh Nobakht and Harde Samir.' },
+  { src: wallPoster, label: 'Official poster — wall', alt: 'Sara official poster — Sara stands before a bombed wall covered in her drawings, holding a brush and her prosthetic leg. Director Harde Samir; producers Elaheh Nobakht and Harde Samir.' },
+  { src: fifdhPoster, label: 'FIFDH Geneva Impact Days 2027', alt: 'Sara poster — selected for FIFDH Geneva Impact Days, one of 12 projects, Geneva 7–9 March 2027. Directed by Harde Samir.' },
+];
 
 const credits = [
   ['Director', 'Harde Samir'],
@@ -33,15 +40,15 @@ const credits = [
       </header>
 
       <article class="sara-feature" aria-labelledby="sara-title">
-        <div class="sara-still" data-reveal="wipe">
+        <a href={mainPoster.src} class="sara-still" data-reveal="wipe" target="_blank" rel="noopener">
           <Image
-            src={still}
-            alt="Sara in the edit — a frame of Sara Yusif on the editing monitor"
-            widths={[480, 800, 1024]}
+            src={mainPoster}
+            alt={posters[0].alt}
+            widths={[480, 864]}
             sizes="(max-width: 900px) 100vw, 40vw"
             formats={['avif', 'webp']}
           />
-        </div>
+        </a>
 
         <div class="sara-text">
           <p class="mono-label sara-kicker" data-reveal="rise">Feature documentary · 2027 · Directed &amp; produced by Harde Samir</p>
@@ -71,6 +78,27 @@ const credits = [
           </dl>
         </div>
       </article>
+
+      <section class="sara-posters" aria-labelledby="posters-title">
+        <h2 class="mono-label posters-title" id="posters-title" data-reveal="rise">Posters</h2>
+        <div class="posters-grid">
+          {posters.map((poster) => (
+            <figure class="poster-card" data-reveal="rise">
+              <a href={poster.src.src} target="_blank" rel="noopener" aria-label={`Open full-size: ${poster.label}`}>
+                <Image
+                  src={poster.src}
+                  alt={poster.alt}
+                  widths={[400, 640, poster.src.width]}
+                  sizes="(max-width: 700px) 100vw, 33vw"
+                  formats={['avif', 'webp']}
+                  loading="lazy"
+                />
+              </a>
+              <figcaption class="mono-label">{poster.label}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
 
       <figure class="sara-trailer" data-reveal="rise">
         <div class="trailer-frame">
@@ -139,16 +167,60 @@ const credits = [
     align-items: start;
   }
 
+  /* posters are always shown whole, at their own proportions */
   .sara-still {
-    overflow: hidden;
+    display: block;
     background: var(--bone-deep);
-    aspect-ratio: 4 / 5;
   }
 
   .sara-still img {
+    display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+  }
+
+  .sara-posters {
+    margin-top: clamp(4rem, 9vw, 7rem);
+  }
+
+  .posters-title {
+    color: var(--crimson);
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .posters-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    align-items: start;
+  }
+
+  .poster-card {
+    margin: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .poster-card a {
+    display: block;
+    background: var(--bone-deep);
+  }
+
+  .poster-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .poster-card figcaption {
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 700px) {
+    .posters-grid {
+      grid-template-columns: 1fr;
+      max-width: 520px;
+    }
   }
 
   .sara-text {

@@ -76,11 +76,10 @@ const speeds = [-40, 40, -70];
     width: 100%;
     height: auto;
     filter: grayscale(15%);
-    transition: transform 0.9s var(--ease-out), filter 0.5s var(--ease-out);
+    transition: filter 0.5s var(--ease-out);
   }
 
   .gallery-item:hover img {
-    transform: scale(1.04);
     filter: grayscale(0%);
   }
 

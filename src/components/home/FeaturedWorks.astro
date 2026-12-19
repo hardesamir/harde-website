@@ -20,11 +20,11 @@ const works = homepage.works.map((work) => ({
           <div
             class="work-frame"
             data-reveal="wipe"
-            style={work.fullPoster ? `aspect-ratio: ${work.image.width} / ${work.image.height}` : undefined}
+            style={`aspect-ratio: ${work.image.width} / ${work.image.height}`}
           >
             <Image
               src={work.image}
-              alt={work.fullPoster ? `${work.title} — official poster` : `${work.title} — poster`}
+              alt={`${work.title} — poster`}
               widths={[480, 800, 1200]}
               sizes="(max-width: 900px) 100vw, 50vw"
               formats={['avif', 'webp']}
@@ -50,24 +50,20 @@ const works = homepage.works.map((work) => ({
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
     gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: start;
   }
 
   .work-frame {
     position: relative;
     overflow: hidden;
     background: var(--bone-deep);
-    aspect-ratio: 4 / 5;
   }
 
+  /* posters are always shown whole: the frame takes the image's own proportions */
   .work-frame img {
+    display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 1s var(--ease-out);
-  }
-
-  .work-card:hover .work-frame img {
-    transform: scale(1.04);
+    height: auto;
   }
 
   .work-award {

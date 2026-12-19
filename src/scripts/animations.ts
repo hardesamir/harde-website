@@ -176,7 +176,7 @@ function initLetterbox() {
     if (!img) return;
     gsap.fromTo(
       img,
-      { scale: 1.15 },
+      { scale: 0.94 },
       {
         scale: 1,
         ease: 'none',
