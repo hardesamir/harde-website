@@ -17,10 +17,14 @@ const works = homepage.works.map((work) => ({
     <div class="works-grid">
       {works.map((work) => (
         <article class="work-card" data-cursor="view">
-          <div class="work-frame" data-reveal="wipe">
+          <div
+            class="work-frame"
+            data-reveal="wipe"
+            style={work.fullPoster ? `aspect-ratio: ${work.image.width} / ${work.image.height}` : undefined}
+          >
             <Image
               src={work.image}
-              alt={`${work.title} — poster`}
+              alt={work.fullPoster ? `${work.title} — official poster` : `${work.title} — poster`}
               widths={[480, 800, 1200]}
               sizes="(max-width: 900px) 100vw, 50vw"
               formats={['avif', 'webp']}

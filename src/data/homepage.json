@@ -13,7 +13,8 @@
   ],
   "works": [
     {
-      "image": "/src/assets/gallery/photo_18_2025-07-17_17-56-25.jpg",
+      "image": "/src/assets/posters/sara.jpg",
+      "fullPoster": true,
       "title": "“Sara”",
       "year": "2027",
       "role": "Director & Producer",
