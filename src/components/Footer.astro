@@ -22,7 +22,8 @@ import profile from '../data/profile.json';
 
 <style>
   .site-footer {
-    padding-block: clamp(3.5rem, 8vw, 6rem) 2rem;
+    /* bottom space clears the fixed Sound button (MusicToggle) so it never covers the footer links */
+    padding-block: clamp(3.5rem, 8vw, 6rem) 5.5rem;
   }
 
   .footer-name {
