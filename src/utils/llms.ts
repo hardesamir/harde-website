@@ -18,7 +18,7 @@ function header(): string[] {
     `- Born: 31 January 1989, ${profile.birthPlace}.`,
     `- Based in: ${profile.location}.`,
     '- Education: Sulaymaniyah Institute of Fine Arts (acting, 2009); cinema studies with a directing specialisation (2016–2020).',
-    '- Director and producer of “Sara” (feature documentary, 2027), produced by Harde Samir and Elaheh Nobakht, with Saeed Sheidi, for Elsa Image (Switzerland) and Eli Image (Iran).',
+    '- Director and producer of “Sara” (feature documentary, 2027), produced by Harde Samir and Elaheh Nobakht (co-producer Saeed Sheidi Tekmedash) for Elsa Image (Switzerland) and Eli Image (Iran).',
     '- “Sara” won the EBS Commissioning Pitch Award at the K-DOCS Festival 2026 (Goyang, South Korea, 26–29 August 2026).',
     '- “Sara” was selected for the FIFDH Impact Lab 2027, International Film Festival and Forum on Human Rights, Geneva (7–9 March 2027).',
     '- Director of the short film “A Halla Way” (2020), which received 10 international awards.',
