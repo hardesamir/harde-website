@@ -9,6 +9,7 @@ import FilmReel from '../components/home/FilmReel.astro';
 import FeaturedWorks from '../components/home/FeaturedWorks.astro';
 import GalleryTeaser from '../components/home/GalleryTeaser.astro';
 import Contact from '../components/home/Contact.astro';
+import Press from '../components/home/Press.astro';
 import profile from '../data/profile.json';
 import homepage from '../data/homepage.json';
 import { resolveImage } from '../utils/images';
@@ -18,7 +19,7 @@ const [letterboxA, letterboxB] = homepage.letterboxes;
 
 <Base
   title="Harde Samir Murshid — Actor & Director"
-  description="Harde Samir Murshid is a Kurdish actor and director from Sulaymaniyah, bridging traditional theatre with contemporary cinema. Director of the award-winning short film “A Halla Way” (2020)."
+  description="Harde Samir Murshid is a Kurdish actor and director from Sulaymaniyah, bridging traditional theatre with contemporary cinema. Director of the documentary “Sara” (K-DOCS 2026 Award, FIFDH Geneva Impact Lab 2027) and the award-winning short “A Halla Way”."
 >
   <Preloader />
   <Hero />
@@ -31,8 +32,9 @@ const [letterboxA, letterboxB] = homepage.letterboxes;
     />
   )}
   <FilmReel />
-  <Marquee items={['10 International Awards', '“A Halla Way”', 'Dir. 2020', profile.tagline]} />
+  <Marquee items={['“Sara”', 'K-DOCS 2026 Award', 'FIFDH Geneva 2027', '“A Halla Way”', '10 International Awards', profile.tagline]} />
   <FeaturedWorks />
+  <Press />
   <GalleryTeaser />
   {letterboxB && (
     <Letterbox

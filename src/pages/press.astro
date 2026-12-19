@@ -1,0 +1,286 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { resolveImage } from '../utils/images';
+import { pressGroups, itemsInGroup, formatPressDate } from '../utils/press';
+
+const still = resolveImage('/src/assets/gallery/photo_18_2025-07-17_17-56-25.jpg');
+
+const credits = [
+  ['Director', 'Harde Samir'],
+  ['Producers', 'Elaheh Nobakht, Saeed Sheidi, Harde Samir'],
+  ['Production', 'Elsa Image (Switzerland) · Eli Image (Iran)'],
+  ['Cinematography', 'Rasan Jalal'],
+  ['Editing', 'Mirko Mariwan'],
+  ['Sound', 'Azhwan Star'],
+  ['Music', 'Hadi Moradi'],
+  ['Language', 'Kurdish, Arabic (English subtitles)'],
+];
+---
+
+<Base
+  title="Press & Festivals — Harde Samir Murshid"
+  description="Press coverage of Kurdish director Harde Samir and his documentary “Sara”: EBS Commissioning Pitch Award at K-DOCS 2026 (South Korea) and FIFDH Impact Lab 2027 selection (Geneva, Switzerland)."
+>
+  <section class="section press-page">
+    <div class="container">
+      <header class="press-page-head">
+        <p class="mono-label press-slate" data-reveal="rise">Scene 05 / Press &amp; Festivals</p>
+        <h1 class="display-xl" data-split>PRESS</h1>
+        <p class="lede" data-reveal="rise">
+          Awards, festival selections and coverage of Harde Samir’s work — from Goyang, South Korea, to Geneva, Switzerland.
+        </p>
+      </header>
+
+      <article class="sara-feature" aria-labelledby="sara-title">
+        <div class="sara-still" data-reveal="wipe">
+          <Image
+            src={still}
+            alt="Sara in the edit — a frame of Sara Yusif on the editing monitor"
+            widths={[480, 800, 1024]}
+            sizes="(max-width: 900px) 100vw, 40vw"
+            formats={['avif', 'webp']}
+          />
+        </div>
+
+        <div class="sara-text">
+          <p class="mono-label sara-kicker" data-reveal="rise">Feature documentary · 2027 · Directed by Harde Samir</p>
+          <h2 class="display-lg" id="sara-title" data-split>Sara</h2>
+          <p class="sara-tagline" data-reveal="rise">
+            “When memory fades, the body remembers — and art begins to speak.”
+          </p>
+          <p data-reveal="rise">
+            Seven-year-old Sara Yusif loses her right leg and her brother in a Turkish bombardment of Qamishli, Syria.
+            Forced to flee with her Kurdish family to Iraq, she endures surgeries, learns to walk with a prosthetic
+            limb, returns to school, and begins painting to express memories she cannot put into words. Her art
+            gradually becomes a voice for other children affected by war, while her family seeks asylum in Europe.
+          </p>
+
+          <ul class="sara-honours" data-reveal="rise">
+            <li><span class="honour-star">★</span> EBS Commissioning Pitch Award — K-DOCS 2026, South Korea</li>
+            <li><span class="honour-star">★</span> Official selection — FIFDH Impact Lab 2027, Geneva</li>
+          </ul>
+
+          <dl class="sara-credits" data-reveal="rise">
+            {credits.map(([role, name]) => (
+              <div>
+                <dt class="mono-label">{role}</dt>
+                <dd>{name}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </article>
+
+      <figure class="sara-trailer" data-reveal="rise">
+        <div class="trailer-frame">
+          <iframe
+            src="https://player.vimeo.com/video/1205432196?h=d33948950f&dnt=1"
+            title="Sara — official trailer"
+            loading="lazy"
+            allow="fullscreen; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <figcaption class="mono-label">Sara — official trailer</figcaption>
+      </figure>
+
+      <div class="press-groups">
+        {pressGroups.map((group) => (
+          <section class="press-group" aria-labelledby={`group-${group.key}`}>
+            <header class="group-head" data-reveal="rise">
+              <h2 class="display-md" id={`group-${group.key}`}>{group.label}</h2>
+              <p class="group-blurb">{group.blurb}</p>
+            </header>
+            <ul class="group-list">
+              {itemsInGroup(group.key).map((item) => (
+                <li class="group-item" data-reveal="rise">
+                  <p class="mono-label item-meta">
+                    <span class="item-outlet">{item.outlet}</span>
+                    {item.date && <span> — {formatPressDate(item.date)}</span>}
+                  </p>
+                  <h3 class="item-title" lang={item.lang}>
+                    <a href={item.url} target="_blank" rel="noopener" hreflang={item.lang}>
+                      {item.title} <span class="item-arrow" aria-hidden="true">↗</span>
+                    </a>
+                  </h3>
+                  <p class="item-summary">{item.summary}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .press-page {
+    padding-top: clamp(8rem, 16vh, 11rem);
+  }
+
+  .press-page-head {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .press-slate,
+  .sara-kicker,
+  .item-outlet {
+    color: var(--crimson);
+  }
+
+  .sara-feature {
+    display: grid;
+    grid-template-columns: minmax(260px, 2fr) 3fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .sara-still {
+    overflow: hidden;
+    background: var(--bone-deep);
+    aspect-ratio: 4 / 5;
+  }
+
+  .sara-still img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .sara-text {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .sara-tagline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+  }
+
+  .sara-honours {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+    font-weight: 600;
+  }
+
+  .honour-star {
+    color: var(--crimson);
+    margin-right: 0.35rem;
+  }
+
+  .sara-credits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 1rem 2rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.25rem;
+    margin: 0;
+  }
+
+  .sara-credits dt {
+    color: var(--ink-soft);
+    margin-bottom: 0.2rem;
+  }
+
+  .sara-credits dd {
+    margin: 0;
+  }
+
+  .sara-trailer {
+    margin: clamp(3rem, 7vw, 5rem) 0 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .trailer-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--ink);
+  }
+
+  .trailer-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .press-groups {
+    display: grid;
+    gap: clamp(4rem, 9vw, 7rem);
+    margin-top: clamp(4rem, 9vw, 7rem);
+  }
+
+  .group-head {
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .group-blurb,
+  .item-summary {
+    color: var(--ink-soft);
+    max-width: 60ch;
+  }
+
+  .group-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 2rem clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .group-item {
+    display: grid;
+    gap: 0.7rem;
+    align-content: start;
+    border-top: 1px solid var(--line);
+    padding-top: 1.25rem;
+  }
+
+  .item-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+    font-weight: 400;
+    line-height: 1.25;
+  }
+
+  .item-title a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--line);
+    transition: text-decoration-color 0.3s;
+  }
+
+  .item-title a:hover,
+  .item-title a:focus-visible {
+    text-decoration-color: currentColor;
+  }
+
+  .item-arrow {
+    color: var(--crimson);
+  }
+
+  @media (max-width: 900px) {
+    .sara-feature {
+      grid-template-columns: 1fr;
+    }
+
+    .sara-still {
+      max-width: 520px;
+    }
+  }
+</style>

@@ -1,6 +1,11 @@
 {
   "name": "Harde Samir",
   "shortName": "Harde Samir",
+  "alternateNames": [
+    "Harde Samir Murshid",
+    "هەردی سەمیر",
+    "하르데 사미르"
+  ],
   "roles": [
     "Actor",
     "Director"
@@ -13,7 +18,8 @@
   "bio": [
     "Harde Samir Murshid is an accomplished actor and director born on January 31, 1989, in Kirkuk, Kurdistan. His artistic journey began with his graduation from the Sulaymaniyah Institute of Fine Arts in 2009, where he specialized in acting and developed the foundational skills that would define his career in the performing arts.",
     "Following his graduation, Murshid established himself as a prominent figure in Kurdish theater and cinema. His notable theatrical performances include leading roles in acclaimed productions such as \"Shalir\" and \"Romeo and Juliet,\" which demonstrated his range and commitment to classical dramatic works.",
-    "In 2016, Murshid expanded his artistic practice by pursuing advanced studies in cinema, graduating in 2020 with a specialization in directing. His work reflects a deep commitment to Kurdish cultural expression and storytelling, positioning him as a significant contributor to the ongoing development of Kurdish artistic expression in both regional and international contexts."
+    "In 2016, Murshid expanded his artistic practice by pursuing advanced studies in cinema, graduating in 2020 with a specialization in directing. His work reflects a deep commitment to Kurdish cultural expression and storytelling, positioning him as a significant contributor to the ongoing development of Kurdish artistic expression in both regional and international contexts.",
+    "His latest work as a director is Sara, a feature documentary produced by the Swiss company Elsa Image. It follows Sara Yusif, a Kurdish girl from Qamishli who lost her right leg in a Turkish bombardment in 2019 and now lives as a refugee in Sulaymaniyah, rebuilding her childhood through painting. Sara won the EBS Commissioning Pitch Award at K-DOCS 2026 in South Korea and was selected for the FIFDH Impact Lab 2027 at the International Film Festival and Forum on Human Rights in Geneva, Switzerland."
   ],
   "education": [
     {
@@ -48,6 +54,20 @@
       "label": "Facebook",
       "handle": "harde.samir",
       "url": "https://facebook.com/harde.samir"
+    }
+  ],
+  "profiles": [
+    {
+      "label": "IMDb",
+      "url": "https://www.imdb.com/name/nm11764274/"
+    },
+    {
+      "label": "Swiss Films",
+      "url": "https://www.swissfilms.ch/en/person/harde-samir/d99541adeb5d4f69b3d724889a056c16"
+    },
+    {
+      "label": "Elsa Image",
+      "url": "https://elsa-image.com/name-item/harde-samir/"
     }
   ]
 }

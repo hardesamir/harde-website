@@ -1,6 +1,14 @@
 {
   "items": [
     {
+      "title": "Sara",
+      "year": "2027",
+      "type": "Feature Documentary",
+      "role": "Director",
+      "note": "A Kurdish girl who lost her leg in a Turkish bombardment rebuilds her childhood through art. Produced by Elsa Image (Switzerland). FIFDH Impact Lab 2027, Geneva.",
+      "awards": "EBS Commissioning Pitch Award · K-DOCS 2026"
+    },
+    {
       "title": "Shalir",
       "year": "",
       "type": "Theatre",
@@ -38,6 +46,14 @@
       "type": "TV Series",
       "role": "Actor",
       "note": "Garmian U Kwestan · Rabab · Ghorbat · Akamy Nheniakamn · Chpay Rabrdu",
+      "awards": ""
+    },
+    {
+      "title": "The Scream of Silence",
+      "year": "2019",
+      "type": "Short Film",
+      "role": "Actor",
+      "note": "Kurdish short film directed by Srwsht Abarash.",
       "awards": ""
     },
     {

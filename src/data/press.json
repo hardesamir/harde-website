@@ -1,0 +1,234 @@
+{
+  "items": [
+    {
+      "group": "korea",
+      "featured": true,
+      "outlet": "Elsa Image",
+      "title": "Sara Wins the EBS Commissioning Pitch Award at K-DOCS 2026",
+      "date": "2026-09",
+      "lang": "en",
+      "url": "https://elsa-image.com/sara-wins-the-ebs-commissioning-pitch-award-at-k-docs-2026/",
+      "summary": "Sara, directed by Harde Samir and produced by Elaheh Nobakht, receives the EBS Commissioning Pitch Award at K-DOCS 2026, one of South Korea's major documentary industry platforms."
+    },
+    {
+      "group": "korea",
+      "featured": false,
+      "outlet": "K-DOCS Festival",
+      "title": "Sara — project page",
+      "date": "2026",
+      "lang": "en",
+      "url": "https://en.kdocs.co.kr/315",
+      "summary": "Logline, synopsis and director's statement for Sara, with biographies of director Harde Samir and producer Elaheh Nobakht."
+    },
+    {
+      "group": "korea",
+      "featured": false,
+      "outlet": "K-DOCS 페스티벌",
+      "title": "Sara — 프로젝트 소개 (하르데 사미르 감독)",
+      "date": "2026",
+      "lang": "ko",
+      "url": "https://kdocs.co.kr/276",
+      "summary": "The Korean-language K-DOCS project page for Sara, directed by Harde Samir (하르데 사미르)."
+    },
+    {
+      "group": "korea",
+      "featured": false,
+      "outlet": "K-DOCS Festival",
+      "title": "Finalists for K-DOCS Festival 2026",
+      "date": "2026-07-31",
+      "lang": "en",
+      "url": "https://en.kdocs.co.kr/QnA/?bmode=view&idx=172792993",
+      "summary": "Official notice naming Sara among the five projects selected for the 2026 EBS Commissioning Pitch."
+    },
+    {
+      "group": "korea",
+      "featured": false,
+      "outlet": "K-DOCS Festival",
+      "title": "Announcements for K-DOCS 2026 Awards",
+      "date": "2026-09-01",
+      "lang": "en",
+      "url": "https://en.kdocs.co.kr/QnA/?bmode=view&idx=173620606",
+      "summary": "Official announcement of the 2026 pitch awards, presented at the K-DOCS Awards Ceremony on 28 August 2026."
+    },
+    {
+      "group": "korea",
+      "featured": false,
+      "outlet": "K-DOCS 페스티벌",
+      "title": "[2026 K-DOCS 페스티벌] 수상작 발표",
+      "date": "2026-09-01",
+      "lang": "ko",
+      "url": "https://kdocs.co.kr/QnA/?bmode=view&idx=173620531",
+      "summary": "The Korean-language announcement of the K-DOCS 2026 award winners."
+    },
+    {
+      "group": "korea",
+      "featured": false,
+      "outlet": "K-DOCS Festival",
+      "title": "EBS Commissioning Pitch 2026",
+      "date": "2026",
+      "lang": "en",
+      "url": "https://en.kdocs.co.kr/ebs-commissioning-2026",
+      "summary": "The EBS Commissioning Pitch programme, whose selected projects are broadcast on EBS's documentary slot Docuprime."
+    },
+    {
+      "group": "geneva",
+      "featured": true,
+      "outlet": "FIFDH Geneva",
+      "title": "Impact Lab 2027 Selection",
+      "date": "2026-10-13",
+      "lang": "en",
+      "url": "https://fifdh.org/en/pro/news/impact-lab-2027-selection/",
+      "summary": "Sara is one of 12 documentary projects selected worldwide for the Impact Lab of the International Film Festival and Forum on Human Rights in Geneva, pitching 7–9 March 2027."
+    },
+    {
+      "group": "geneva",
+      "featured": false,
+      "outlet": "FIFDH Geneva",
+      "title": "Sara — Impact Days 2027 catalogue",
+      "date": "2026-10",
+      "lang": "en",
+      "url": "https://fifdh.org/en/pro/catalogue/2027/sara/",
+      "summary": "Synopsis and credits of Sara in the FIFDH impact film catalogue: director Harde Samir, producers Elaheh Nobakht, Harde Samir and Saeed Sheidi (Elsa Image)."
+    },
+    {
+      "group": "geneva",
+      "featured": false,
+      "outlet": "FIFDH Geneva",
+      "title": "Impact Film Catalogue",
+      "date": "2026",
+      "lang": "en",
+      "url": "https://fifdh.org/en/pro/impact-days-catalogue/",
+      "summary": "The FIFDH catalogue for NGOs, international organisations and impact funders, listing Sara among the Impact Days 2027 projects."
+    },
+    {
+      "group": "geneva",
+      "featured": true,
+      "outlet": "Cineuropa",
+      "title": "FIFDH Impact Days selects 12 documentary projects that address global human rights challenges",
+      "date": "2026-10-13",
+      "lang": "en",
+      "url": "https://cineuropa.org/en/newsdetail/496403/",
+      "summary": "“In Sara, Harde Samir follows a Kurdish girl who loses her right leg in a Turkish bombardment in northern Syria and attempts to rebuild her childhood while her family seeks asylum in Europe.”"
+    },
+    {
+      "group": "geneva",
+      "featured": false,
+      "outlet": "Cineuropa — Country Focus: Switzerland",
+      "title": "FIFDH Impact Days selects 12 documentary projects",
+      "date": "2026-10-13",
+      "lang": "en",
+      "url": "https://cineuropa.org/en/cfocusnewsdetail/1692/496403/",
+      "summary": "The same Cineuropa report in its Swiss country focus, listing Sara (Switzerland/Iraq)."
+    },
+    {
+      "group": "geneva",
+      "featured": false,
+      "outlet": "Modern Times Review",
+      "title": "FIFDH Impact Days names twelve documentaries for its 2027 Impact Lab",
+      "date": "2026-10-13",
+      "lang": "en",
+      "url": "https://www.moderntimes.review/fifdh-impact-lab-2027/",
+      "summary": "“Harde Samir's Sara follows a Kurdish refugee girl who lost her right leg in a Turkish bombardment in northern Syria. She learns to walk again and expresses herself through art.”"
+    },
+    {
+      "group": "geneva",
+      "featured": false,
+      "outlet": "Business Doc Europe",
+      "title": "FIFDH Impact Lab 2027 selection announcement",
+      "date": "2026-10-13",
+      "lang": "en",
+      "url": "https://businessdoceurope.com/fifdh-impact-lab-2027-selection-announcement/",
+      "summary": "Sara by Harde Samir — issue areas: children's rights, disability, migration and refugees."
+    },
+    {
+      "group": "profile",
+      "featured": false,
+      "outlet": "Swiss Films",
+      "title": "Harde Samir — Director",
+      "date": "",
+      "lang": "en",
+      "url": "https://www.swissfilms.ch/en/person/harde-samir/d99541adeb5d4f69b3d724889a056c16",
+      "summary": "Official profile in the Swiss Films database."
+    },
+    {
+      "group": "profile",
+      "featured": false,
+      "outlet": "Swiss Films",
+      "title": "Sara (2027) — film page",
+      "date": "",
+      "lang": "en",
+      "url": "https://www.swissfilms.ch/en/movie/sara/071c44edb9c8479893ac7a3af1808f65",
+      "summary": "Credits, synopsis and trailer of Sara, a Swiss documentary produced by Elsa Image."
+    },
+    {
+      "group": "profile",
+      "featured": false,
+      "outlet": "Elsa Image",
+      "title": "Sara — film page",
+      "date": "",
+      "lang": "en",
+      "url": "https://elsa-image.com/title-item/sara/",
+      "summary": "The producer's page for Sara: “When memory fades, the body remembers — and art begins to speak.”"
+    },
+    {
+      "group": "profile",
+      "featured": false,
+      "outlet": "Elsa Image",
+      "title": "Harde Samir — Director",
+      "date": "",
+      "lang": "en",
+      "url": "https://elsa-image.com/name-item/harde-samir/",
+      "summary": "Director profile at Elsa Image, the Swiss production company behind Sara."
+    },
+    {
+      "group": "profile",
+      "featured": false,
+      "outlet": "IMDb",
+      "title": "Harde Samir",
+      "date": "",
+      "lang": "en",
+      "url": "https://www.imdb.com/name/nm11764274/",
+      "summary": "Actor credits, including The Scream of Silence (2019)."
+    },
+    {
+      "group": "social",
+      "featured": false,
+      "outlet": "K-DOCS on Instagram",
+      "title": "2026 EBS Commissioning Pitch selections",
+      "date": "2026-08-19",
+      "lang": "ko",
+      "url": "https://www.instagram.com/p/DcN0Ty1E9zx/",
+      "summary": "K-DOCS announces the five projects selected for the 2026 EBS Commissioning Pitch."
+    },
+    {
+      "group": "social",
+      "featured": false,
+      "outlet": "K-DOCS on Instagram",
+      "title": "2026 K-DOCS Festival award winners",
+      "date": "2026-09-04",
+      "lang": "ko",
+      "url": "https://www.instagram.com/p/Dc2KB0rk-u1/",
+      "summary": "K-DOCS presents the 2026 award-winning projects."
+    },
+    {
+      "group": "social",
+      "featured": false,
+      "outlet": "Cineuropa on Instagram",
+      "title": "FIFDH Impact Days 2027 — the 12 selected projects",
+      "date": "2026-10-15",
+      "lang": "en",
+      "url": "https://www.instagram.com/p/DehcRN7Duiq/",
+      "summary": "Cineuropa presents the full Impact Lab 2027 selection."
+    },
+    {
+      "group": "social",
+      "featured": false,
+      "outlet": "Elsa Image on Instagram",
+      "title": "@elsa.image.film",
+      "date": "",
+      "lang": "en",
+      "url": "https://www.instagram.com/elsa.image.film/",
+      "summary": "Announcements from the producers of Sara, including its FIFDH Impact Lab 2027 selection."
+    }
+  ]
+}

@@ -13,6 +13,14 @@
   ],
   "works": [
     {
+      "image": "/src/assets/gallery/photo_18_2025-07-17_17-56-25.jpg",
+      "title": "“Sara”",
+      "year": "2027",
+      "role": "Director",
+      "award": "K-DOCS 2026 Award",
+      "text": "Feature documentary about a Kurdish girl who lost her leg in a Turkish bombardment and rebuilds her childhood through painting. Winner of the EBS Commissioning Pitch Award at K-DOCS 2026 (South Korea); selected for the FIFDH Impact Lab 2027 in Geneva. Produced by Elsa Image, Switzerland."
+    },
+    {
       "image": "/src/assets/posters/a_halla_way.jpg",
       "title": "“A Halla Way”",
       "year": "2020",

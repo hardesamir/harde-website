@@ -20,6 +20,7 @@ collections:
         fields:
           - { name: name, label: Full Name, widget: string }
           - { name: shortName, label: Short Name (logo), widget: string }
+          - { name: alternateNames, label: Other Spellings of the Name (Kurdish, Korean…), widget: list, field: { name: altName, label: Name, widget: string } }
           - { name: roles, label: Roles, widget: list, field: { name: role, label: Role, widget: string } }
           - { name: tagline, label: Tagline, widget: string }
           - { name: heroDescription, label: Hero Description, widget: text }
@@ -52,6 +53,13 @@ collections:
             fields:
               - { name: label, label: Platform, widget: string }
               - { name: handle, label: Handle, widget: string }
+              - { name: url, label: URL, widget: string }
+          - name: profiles
+            label: Film Profiles (IMDb, Swiss Films…)
+            label_singular: Profile
+            widget: list
+            fields:
+              - { name: label, label: Site, widget: string }
               - { name: url, label: URL, widget: string }
 
       - name: homepage
@@ -125,7 +133,26 @@ collections:
             fields:
               - { name: title, label: Title, widget: string }
               - { name: year, label: Year, widget: string, required: false }
-              - { name: type, label: Type, widget: select, options: [Theatre, Feature Film, TV Series, Short Film, Directing] }
+              - { name: type, label: Type, widget: select, options: [Theatre, Feature Film, Feature Documentary, TV Series, Short Film, Directing] }
               - { name: role, label: Role, widget: string }
               - { name: note, label: Description, widget: text }
               - { name: awards, label: Awards, widget: string, required: false }
+
+      - name: press
+        label: Press & Festivals
+        file: src/data/press.json
+        format: json
+        fields:
+          - name: items
+            label: Articles & Links
+            label_singular: Link
+            widget: list
+            fields:
+              - { name: group, label: Section, widget: select, options: [{ label: South Korea — K-DOCS, value: korea }, { label: Geneva — FIFDH, value: geneva }, { label: Profiles & listings, value: profile }, { label: On social, value: social }] }
+              - { name: featured, label: Show on the home page, widget: boolean, default: false }
+              - { name: outlet, label: Outlet / Publisher, widget: string }
+              - { name: title, label: Headline, widget: string }
+              - { name: date, label: Date (YYYY-MM-DD, YYYY-MM or YYYY), widget: string, required: false }
+              - { name: lang, label: Language code (en, ko, fr…), widget: string, default: en }
+              - { name: url, label: Link, widget: string }
+              - { name: summary, label: Summary, widget: text }

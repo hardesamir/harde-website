@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/archivo';
 import '@fontsource/space-mono';
@@ -11,6 +12,7 @@ import GrainOverlay from '../components/GrainOverlay.astro';
 import Cursor from '../components/Cursor.astro';
 import MusicToggle from '../components/MusicToggle.astro';
 import profile from '../data/profile.json';
+import { pressItems } from '../utils/press';
 
 interface Props {
   title: string;
@@ -22,10 +24,15 @@ const { title, description, ogImage = '/og-image.jpg' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL(ogImage, Astro.site);
 
+const siteUrl = Astro.site?.toString();
+const personId = `${siteUrl}#person`;
+
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': personId,
   name: profile.name,
+  alternateName: profile.alternateNames,
   jobTitle: profile.roles,
   birthDate: profile.birthDate,
   birthPlace: { '@type': 'Place', name: profile.birthPlace },
@@ -37,9 +44,54 @@ const personSchema = {
   },
   alumniOf: { '@type': 'EducationalOrganization', name: 'Sulaymaniyah Institute of Fine Arts' },
   email: `mailto:${profile.contact.email}`,
-  url: Astro.site?.toString(),
-  sameAs: profile.socials.map((s) => s.url),
+  url: siteUrl,
+  sameAs: [...profile.socials.map((s) => s.url), ...profile.profiles.map((p) => p.url)],
   knowsLanguage: profile.contact.languages,
+  award: ['EBS Commissioning Pitch Award, K-DOCS 2026 (for “Sara”)'],
+};
+
+// the documentary "Sara" (2027) with the press that covers it
+const saraSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Movie',
+  name: 'Sara',
+  genre: 'Documentary',
+  dateCreated: '2026',
+  inLanguage: ['ku', 'ar'],
+  countryOfOrigin: [
+    { '@type': 'Country', name: 'Switzerland' },
+    { '@type': 'Country', name: 'Iran' },
+  ],
+  director: { '@id': personId },
+  producer: [
+    { '@type': 'Person', name: 'Elaheh Nobakht' },
+    { '@type': 'Person', name: 'Saeed Sheidi' },
+    { '@id': personId },
+  ],
+  productionCompany: [
+    { '@type': 'Organization', name: 'Elsa Image', url: 'https://elsa-image.com/' },
+    { '@type': 'Organization', name: 'Eli Image' },
+  ],
+  award: 'EBS Commissioning Pitch Award, K-DOCS 2026',
+  description:
+    'Feature documentary about Sara Yusif, a Kurdish girl from Qamishli who lost her right leg in a Turkish bombardment and rebuilds her childhood through painting while her family seeks asylum in Europe.',
+  url: new URL('/press/', Astro.site).toString(),
+  sameAs: [
+    'https://www.swissfilms.ch/en/movie/sara/071c44edb9c8479893ac7a3af1808f65',
+    'https://elsa-image.com/title-item/sara/',
+    'https://en.kdocs.co.kr/315',
+    'https://fifdh.org/en/pro/catalogue/2027/sara/',
+  ],
+  subjectOf: pressItems
+    .filter((item) => item.group === 'korea' || item.group === 'geneva')
+    .map((item) => ({
+      '@type': 'Article',
+      headline: item.title,
+      url: item.url,
+      inLanguage: item.lang,
+      publisher: { '@type': 'Organization', name: item.outlet },
+      ...(item.date.length === 10 ? { datePublished: item.date } : {}),
+    })),
 };
 ---
 
@@ -71,6 +123,8 @@ const personSchema = {
     <meta name="twitter:image" content={ogImageUrl} />
 
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} is:inline />
+    <script type="application/ld+json" set:html={JSON.stringify(saraSchema)} is:inline />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
 
     <script is:inline>
       // runs before first paint: marks JS availability (reveal styles only hide
@@ -113,6 +167,7 @@ const personSchema = {
     <GrainOverlay />
     <Cursor />
     <Analytics />
+    <SpeedInsights />
     <script>
       import '../scripts/animations';
     </script>
