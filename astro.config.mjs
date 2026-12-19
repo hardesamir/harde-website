@@ -6,5 +6,9 @@ export default defineConfig({
   site: 'https://hardesamir.com',
   integrations: [sitemap()],
   // static site + serverless /oauth endpoints for the /admin CMS login
-  adapter: vercel(),
+  adapter: vercel({
+    webAnalytics: {
+      enabled: true,
+    },
+  }),
 });
