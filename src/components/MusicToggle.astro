@@ -135,7 +135,8 @@ const active = music.enabled && music.file;
     const t0 = performance.now();
     const step = (t: number) => {
       if (!audio) return;
-      const p = Math.min((t - t0) / 600, 1);
+      // the first frame's timestamp can be a moment before t0; keep p (and the volume) inside 0–1
+      const p = Math.max(0, Math.min((t - t0) / 600, 1));
       audio.volume = start + (target - start) * p;
       if (p < 1) fadeFrame = requestAnimationFrame(step);
       else onDone?.();

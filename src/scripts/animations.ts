@@ -12,6 +12,10 @@ import Lenis from 'lenis';
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 let lenis: Lenis | null = null;
+
+// the cinema viewer (Lightbox.astro) owns the screen while open: pause smooth scrolling
+window.addEventListener('lightbox:open', () => lenis?.stop());
+window.addEventListener('lightbox:close', () => lenis?.start());
 let mm: gsap.MatchMedia | null = null;
 let cleanups: Array<() => void> = [];
 let tickerFn: ((time: number) => void) | null = null;

@@ -3,6 +3,9 @@ import { Image } from 'astro:assets';
 import SectionLabel from '../SectionLabel.astro';
 import { featuredPress, formatPressDate } from '../../utils/press';
 import fifdhPoster from '../../assets/posters/sara_fifdh.jpg';
+import { lightboxAttrs } from '../../utils/lightbox';
+
+const posterLink = await lightboxAttrs(fifdhPoster, 'press-poster', 'Sara — selected for FIFDH Geneva Impact Days 2027');
 ---
 
 <section class="section press-strip" id="press">
@@ -17,7 +20,7 @@ import fifdhPoster from '../../assets/posters/sara_fifdh.jpg';
     </div>
 
     <div class="press-layout">
-    <a href="/press/" class="press-poster" data-reveal="wipe" aria-label="Sara — selected for FIFDH Geneva Impact Days 2027. See all press">
+    <a {...posterLink} data-lb-title="Press & Festivals" class="press-poster" data-reveal="wipe">
       <Image
         src={fifdhPoster}
         alt="Sara poster — selected for FIFDH Geneva Impact Days, one of 12 projects, Geneva 7–9 March 2027. Directed by Harde Samir."

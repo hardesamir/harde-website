@@ -2,6 +2,8 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { pressGroups, itemsInGroup, formatPressDate } from '../utils/press';
+import { lightboxAttrs, lightboxVideoAttrs } from '../utils/lightbox';
+import trailerStill from '../assets/gallery/photo_18_2025-07-17_17-56-25.jpg';
 
 import mainPoster from '../assets/posters/sara_chalk.jpg';
 import wallPoster from '../assets/posters/sara.jpg';
@@ -12,6 +14,16 @@ const posters = [
   { src: wallPoster, label: 'Official poster — wall', alt: 'Sara official poster — Sara stands before a bombed wall covered in her drawings, holding a brush and her prosthetic leg. Director Harde Samir; producers Elaheh Nobakht and Harde Samir.' },
   { src: fifdhPoster, label: 'FIFDH Geneva Impact Days 2027', alt: 'Sara poster — selected for FIFDH Geneva Impact Days, one of 12 projects, Geneva 7–9 March 2027. Directed by Harde Samir.' },
 ];
+
+// every poster and the trailer open together in the cinema viewer
+const posterLinks = await Promise.all(posters.map((p) => lightboxAttrs(p.src, 'sara', `Sara — ${p.label}`)));
+const trailerLink = await lightboxVideoAttrs(
+  trailerStill,
+  'sara',
+  'Sara — official trailer',
+  'https://player.vimeo.com/video/1205432196?h=d33948950f&dnt=1',
+  'https://vimeo.com/1205432196/d33948950f'
+);
 
 const credits = [
   ['Director', 'Harde Samir'],
@@ -41,7 +53,7 @@ const credits = [
       </header>
 
       <article class="sara-feature" aria-labelledby="sara-title">
-        <a href={mainPoster.src} class="sara-still" data-reveal="wipe" target="_blank" rel="noopener">
+        <a {...posterLinks[0]} class="sara-still" data-reveal="wipe">
           <Image
             src={mainPoster}
             alt={posters[0].alt}
@@ -83,9 +95,9 @@ const credits = [
       <section class="sara-posters" aria-labelledby="posters-title">
         <h2 class="mono-label posters-title" id="posters-title" data-reveal="rise">Posters</h2>
         <div class="posters-grid">
-          {posters.map((poster) => (
+          {posters.map((poster, i) => (
             <figure class="poster-card" data-reveal="rise">
-              <a href={poster.src.src} target="_blank" rel="noopener" aria-label={`Open full-size: ${poster.label}`}>
+              <a {...posterLinks[i]}>
                 <Image
                   src={poster.src}
                   alt={poster.alt}
@@ -102,15 +114,23 @@ const credits = [
       </section>
 
       <figure class="sara-trailer" data-reveal="rise">
-        <div class="trailer-frame">
-          <iframe
-            src="https://player.vimeo.com/video/1205432196?h=d33948950f&dnt=1"
-            title="Sara — official trailer"
+        <a {...trailerLink} class="trailer-frame">
+          <!-- soft ambient fill for the sides of the screen; the still itself is shown whole -->
+          <Image src={trailerStill} alt="" aria-hidden="true" class="trailer-ambient" widths={[480]} sizes="480px" formats={['webp']} loading="lazy" />
+          <Image
+            src={trailerStill}
+            alt="Sara in the edit — a frame of Sara Yusif on the editing monitor"
+            class="trailer-still"
+            widths={[480, 800, 1024]}
+            sizes="(max-width: 900px) 60vw, 30vw"
+            formats={['avif', 'webp']}
             loading="lazy"
-            allow="fullscreen; picture-in-picture"
-            allowfullscreen
-          ></iframe>
-        </div>
+          />
+          <span class="trailer-play">
+            <span class="play-ring" aria-hidden="true"><span class="play-tri"></span></span>
+            <span class="mono-label play-label">Play trailer</span>
+          </span>
+        </a>
         <figcaption class="mono-label">Sara — official trailer</figcaption>
       </figure>
 
@@ -273,18 +293,84 @@ const credits = [
     gap: 0.75rem;
   }
 
+  /* a 16:9 screen; the still sits whole in the middle, the play button over it */
   .trailer-frame {
     position: relative;
+    display: grid;
+    place-items: center;
     aspect-ratio: 16 / 9;
-    background: var(--ink);
+    overflow: hidden;
+    background: #0b0a09;
+    color: #f2eee6;
+    text-decoration: none;
   }
 
-  .trailer-frame iframe {
+  .trailer-ambient {
+    position: absolute;
+    inset: -10%;
+    width: 120%;
+    height: 120%;
+    object-fit: cover;
+    filter: blur(40px) brightness(0.45) saturate(1.2);
+  }
+
+  /* the still is always shown whole, centred in the screen */
+  .trailer-still {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    border: 0;
+    object-fit: contain;
+    filter: drop-shadow(0 0 40px rgba(0, 0, 0, 0.6));
+  }
+
+  .trailer-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1rem;
+    background: radial-gradient(ellipse at center, rgba(11, 10, 9, 0.15), rgba(11, 10, 9, 0.55));
+    transition: background 0.5s var(--ease-out);
+  }
+
+  .play-ring {
+    display: grid;
+    place-items: center;
+    width: clamp(64px, 9vw, 96px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1.5px solid rgba(242, 238, 230, 0.85);
+    backdrop-filter: blur(4px);
+    background: rgba(11, 10, 9, 0.25);
+    transition: transform 0.5s var(--ease-out), background 0.5s var(--ease-out), border-color 0.5s var(--ease-out);
+  }
+
+  .play-tri {
+    width: 0;
+    height: 0;
+    margin-left: 12%;
+    border-left: clamp(16px, 2.2vw, 22px) solid #f2eee6;
+    border-top: clamp(10px, 1.4vw, 14px) solid transparent;
+    border-bottom: clamp(10px, 1.4vw, 14px) solid transparent;
+  }
+
+  .play-label {
+    color: #f2eee6;
+    letter-spacing: 0.28em;
+  }
+
+  .trailer-frame:hover .trailer-play,
+  .trailer-frame:focus-visible .trailer-play {
+    background: radial-gradient(ellipse at center, rgba(11, 10, 9, 0.05), rgba(11, 10, 9, 0.45));
+  }
+
+  .trailer-frame:hover .play-ring,
+  .trailer-frame:focus-visible .play-ring {
+    transform: scale(1.08);
+    background: var(--crimson);
+    border-color: var(--crimson);
   }
 
   .press-groups {

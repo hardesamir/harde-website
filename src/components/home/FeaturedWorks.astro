@@ -3,11 +3,18 @@ import { Image } from 'astro:assets';
 import SectionLabel from '../SectionLabel.astro';
 import homepage from '../../data/homepage.json';
 import { resolveImage } from '../../utils/images';
+import { lightboxAttrs } from '../../utils/lightbox';
 
-const works = homepage.works.map((work) => ({
-  ...work,
-  image: resolveImage(work.image),
-}));
+const works = await Promise.all(
+  homepage.works.map(async (work) => {
+    const image = resolveImage(work.image);
+    return {
+      ...work,
+      image,
+      lb: await lightboxAttrs(image, 'works', `${work.title} · ${work.year} · ${work.role}`),
+    };
+  })
+);
 ---
 
 <section class="section works" id="works">
@@ -16,20 +23,22 @@ const works = homepage.works.map((work) => ({
 
     <div class="works-grid">
       {works.map((work) => (
-        <article class="work-card" data-cursor="view">
+        <article class="work-card">
           <div
             class="work-frame"
             data-reveal="wipe"
             style={`aspect-ratio: ${work.image.width} / ${work.image.height}`}
           >
-            <Image
-              src={work.image}
-              alt={`${work.title} — poster`}
-              widths={[480, 800, 1200]}
-              sizes="(max-width: 900px) 100vw, 50vw"
-              formats={['avif', 'webp']}
-              loading="lazy"
-            />
+            <a {...work.lb} class="work-open">
+              <Image
+                src={work.image}
+                alt={`${work.title} — poster`}
+                widths={[480, 800, 1200]}
+                sizes="(max-width: 900px) 100vw, 50vw"
+                formats={['avif', 'webp']}
+                loading="lazy"
+              />
+            </a>
             {work.award && <p class="work-award mono-label">★ {work.award}</p>}
           </div>
           <div class="work-meta" data-reveal="rise">
@@ -60,6 +69,10 @@ const works = homepage.works.map((work) => ({
   }
 
   /* posters are always shown whole: the frame takes the image's own proportions */
+  .work-open {
+    display: block;
+  }
+
   .work-frame img {
     display: block;
     width: 100%;

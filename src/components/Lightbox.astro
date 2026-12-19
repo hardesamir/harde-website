@@ -1,0 +1,668 @@
+---
+/*
+ * CINEMA VIEWER — the site's own full-screen viewer for posters, photos and video.
+ *
+ * Any <a data-lb="group"> on any page opens here instead of navigating to the
+ * raw file. Links that share a group open together, in page order, so you can
+ * swipe, use the arrow keys, or pick a frame from the filmstrip.
+ * Helpers in src/utils/lightbox.ts write the attributes at build time.
+ *
+ * Swipe, pinch-zoom and keyboard handling come from PhotoSwipe; the look is ours:
+ * screening-room black, letterbox bars, a frame counter and a 35mm filmstrip.
+ */
+---
+
+<script>
+  import PhotoSwipe from 'photoswipe';
+  import type { SlideData } from 'photoswipe';
+  import 'photoswipe/style.css';
+
+  const GROUP_TITLES: Record<string, string> = {
+    works: 'Selected Works',
+    stills: 'Stills',
+    gallery: 'Stills Archive',
+    sara: 'Sara — Posters & Trailer',
+    portrait: 'Portrait',
+  };
+
+  type Item = SlideData & { caption: string; thumb: string; video?: string };
+
+  let pswp: PhotoSwipe | null = null;
+
+  const pad2 = (n: number) => String(n).padStart(2, '0');
+  const esc = (s: string) =>
+    s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  /* bar heights, shared by PhotoSwipe's image padding and the CSS bars */
+  function barSizes(w: number, h: number, single: boolean) {
+    const compact = h < 520; // phones held sideways: thin bars, no filmstrip
+    const small = w < 700;
+    const top = compact ? 44 : small ? 56 : 72;
+    const bottom = single ? (compact ? 44 : small ? 60 : 72) : compact ? 52 : small ? 128 : 152;
+    const side = small ? 0 : 24;
+    return { top, bottom, side, compact };
+  }
+
+  function collect(link: HTMLAnchorElement) {
+    const group = link.dataset.lb!;
+    const links = [...document.querySelectorAll<HTMLAnchorElement>(`a[data-lb="${CSS.escape(group)}"]`)];
+    const items: Item[] = [];
+    const indexByHref = new Map<string, number>();
+    let start = 0;
+
+    links.forEach((a) => {
+      // the same poster can appear twice on a page; show it once
+      const key = a.dataset.lbVideo || a.getAttribute('href') || '';
+      let i = indexByHref.get(key);
+      if (i === undefined) {
+        i = items.length;
+        indexByHref.set(key, i);
+        const caption = a.dataset.lbCaption || '';
+        const thumb = a.dataset.lbThumb || '';
+        const w = Number(a.dataset.lbW) || 1600;
+        const h = Number(a.dataset.lbH) || 1000;
+        if (a.dataset.lbVideo) {
+          const src = a.dataset.lbVideo + (a.dataset.lbVideo.includes('?') ? '&' : '?') + 'autoplay=1';
+          items.push({
+            caption,
+            thumb,
+            video: src,
+            html: `<div class="lb-video-wrap"><div class="lb-video"><iframe data-src="${esc(src)}" title="${esc(caption)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div></div>`,
+          });
+        } else {
+          const img = a.querySelector('img');
+          items.push({
+            src: a.href,
+            width: w,
+            height: h,
+            msrc: img?.currentSrc || thumb,
+            alt: img?.alt || caption,
+            element: a,
+            caption,
+            thumb,
+          });
+        }
+      }
+      if (a === link) start = i;
+    });
+
+    return { group, items, start };
+  }
+
+  function chromeHtml(title: string, items: Item[]) {
+    const strip = items
+      .map(
+        (it, i) =>
+          `<button type="button" class="lb-frame${it.video ? ' lb-frame--video' : ''}" data-index="${i}" aria-label="Frame ${i + 1}${it.caption ? ': ' + esc(it.caption) : ''}">` +
+          (it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy" decoding="async">` : '') +
+          `</button>`
+      )
+      .join('');
+    return {
+      top: `
+        <p class="lb-slate"><span class="lb-rec" aria-hidden="true"></span><span>${esc(title)}</span></p>
+        <p class="lb-counter" aria-live="polite"><span class="lb-index">01</span><span class="lb-sep">/</span><span class="lb-total">${pad2(items.length)}</span></p>
+        <button type="button" class="lb-close" aria-label="Close viewer"><span class="lb-close-text">Close</span><span class="lb-x" aria-hidden="true"></span></button>`,
+      bottom: `
+        <div class="lb-progress" aria-hidden="true"><span></span></div>
+        <div class="lb-row">
+          <button type="button" class="lb-nav lb-prev" aria-label="Previous"><span aria-hidden="true">←</span><span class="lb-nav-text">Prev</span></button>
+          <p class="lb-caption"></p>
+          <button type="button" class="lb-nav lb-next" aria-label="Next"><span class="lb-nav-text">Next</span><span aria-hidden="true">→</span></button>
+        </div>
+        <div class="lb-strip">${strip}</div>`,
+    };
+  }
+
+  /* only the visible video plays; leaving a slide stops it */
+  function syncVideos(p: PhotoSwipe) {
+    p.element?.querySelectorAll<HTMLIFrameElement>('iframe[data-src]').forEach((f) => {
+      const active = !!p.currSlide?.container.contains(f);
+      const playing = f.dataset.playing === '1';
+      if (active && !playing) {
+        f.src = f.dataset.src!;
+        f.dataset.playing = '1';
+      } else if (!active && playing) {
+        f.src = 'about:blank';
+        f.dataset.playing = '0';
+      }
+    });
+  }
+
+  function open(link: HTMLAnchorElement) {
+    const { group, items, start } = collect(link);
+    if (!items.length) return;
+    const single = items.length === 1;
+    const title = link.dataset.lbTitle || GROUP_TITLES[group] || group.replace(/-/g, ' ');
+    const chrome = chromeHtml(title, items);
+
+    pswp?.destroy();
+    const p = new PhotoSwipe({
+      dataSource: items,
+      index: start,
+      bgOpacity: 1,
+      showHideAnimationType: 'zoom',
+      showAnimationDuration: 520,
+      hideAnimationDuration: 420,
+      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      wheelToZoom: true,
+      loop: !single,
+      arrowPrev: false,
+      arrowNext: false,
+      close: false,
+      zoom: false,
+      counter: false,
+      closeTitle: 'Close',
+      mainClass: `lb${single ? ' lb--single' : ''}`,
+      paddingFn: (viewport) => {
+        const b = barSizes(viewport.x, viewport.y, single);
+        return { top: b.top, bottom: b.bottom, left: b.side, right: b.side };
+      },
+    });
+    pswp = p;
+
+    p.on('uiRegister', () => {
+      p.ui?.registerElement({
+        name: 'lb-top',
+        appendTo: 'root',
+        order: 20,
+        html: chrome.top,
+        onInit: (el) => {
+          el.querySelector('.lb-close')?.addEventListener('click', () => p.close());
+        },
+      });
+      p.ui?.registerElement({
+        name: 'lb-bottom',
+        appendTo: 'root',
+        order: 21,
+        html: chrome.bottom,
+        onInit: (el) => {
+          el.querySelector('.lb-prev')?.addEventListener('click', () => p.prev());
+          el.querySelector('.lb-next')?.addEventListener('click', () => p.next());
+          el.querySelectorAll<HTMLButtonElement>('.lb-frame').forEach((b) =>
+            b.addEventListener('click', () => p.goTo(Number(b.dataset.index)))
+          );
+        },
+      });
+    });
+
+    const applyBars = () => {
+      const root = p.element;
+      if (!root) return;
+      const b = barSizes(window.innerWidth, window.innerHeight, single);
+      root.style.setProperty('--lb-top', `${b.top}px`);
+      root.style.setProperty('--lb-bottom', `${b.bottom}px`);
+      root.style.setProperty('--lb-side', `${b.side}px`);
+      root.classList.toggle('lb--compact', b.compact);
+    };
+
+    const update = () => {
+      const root = p.element;
+      if (!root) return;
+      const i = p.currIndex;
+      const total = p.getNumItems();
+      const item = items[i];
+      root.querySelector('.lb-index')!.textContent = pad2(i + 1);
+      const cap = root.querySelector<HTMLElement>('.lb-caption')!;
+      cap.classList.remove('is-in');
+      cap.textContent = item?.caption || '';
+      void cap.offsetWidth; // restart the caption fade
+      cap.classList.add('is-in');
+      root.querySelector<HTMLElement>('.lb-progress span')!.style.transform = `scaleX(${(i + 1) / total})`;
+      const strip = root.querySelector<HTMLElement>('.lb-strip');
+      strip?.querySelectorAll('.lb-frame').forEach((f, fi) => {
+        f.classList.toggle('is-active', fi === i);
+        if (fi === i) f.setAttribute('aria-current', 'true');
+        else f.removeAttribute('aria-current');
+      });
+      const active = strip?.querySelector<HTMLElement>('.lb-frame.is-active');
+      if (strip && active) {
+        const left = active.offsetLeft - strip.clientWidth / 2 + active.clientWidth / 2;
+        strip.scrollTo({ left, behavior: 'smooth' });
+      }
+      syncVideos(p);
+    };
+
+    p.on('afterInit', () => {
+      applyBars();
+      update();
+    });
+    p.on('resize', applyBars);
+    p.on('change', update);
+    p.on('contentAppend', () => requestAnimationFrame(() => syncVideos(p)));
+    p.on('close', () => {
+      p.element?.querySelectorAll('iframe').forEach((f) => (f.src = 'about:blank'));
+      window.dispatchEvent(new CustomEvent('lightbox:close'));
+    });
+    p.on('destroy', () => {
+      if (pswp === p) pswp = null;
+    });
+
+    window.dispatchEvent(new CustomEvent('lightbox:open'));
+    p.init();
+  }
+
+  // capture phase: runs before Astro's page-transition router, which would otherwise
+  // treat the link as a navigation to the image file
+  document.addEventListener(
+    'click',
+    (e) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[data-lb]');
+      if (!link) return;
+      e.preventDefault();
+      open(link);
+    },
+    true
+  );
+
+  document.addEventListener('astro:before-swap', () => pswp?.destroy());
+</script>
+
+<style is:global>
+  .pswp.lb {
+    --pswp-root-z-index: 9500; /* above nav and sound button, under the film grain */
+    --pswp-bg: #0b0a09;
+    --pswp-placeholder-bg: #171412;
+    --lb-fg: #f2eee6;
+    --lb-dim: rgba(242, 238, 230, 0.55);
+    --lb-bar: #060505;
+    --lb-top: 72px;
+    --lb-bottom: 152px;
+    --lb-side: 24px;
+    color: var(--lb-fg);
+    font-family: var(--font-mono);
+  }
+
+  /* screening-room backdrop: deep black with a projector glow */
+  .pswp.lb .pswp__bg {
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 45%, rgba(192, 50, 33, 0.07), transparent 70%),
+      radial-gradient(ellipse at center, #15120f 0%, #0b0a09 55%, #040303 100%);
+  }
+
+  .pswp.lb .pswp__img {
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  }
+
+  .pswp.lb .pswp__top-bar {
+    display: none;
+  }
+
+  /* ---------- letterbox bars ---------- */
+
+  .pswp.lb .pswp__lb-top,
+  .pswp.lb .pswp__lb-bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    background: var(--lb-bar);
+    z-index: 10;
+    transition:
+      transform 0.6s cubic-bezier(0.65, 0.05, 0.36, 1),
+      opacity 0.4s ease;
+    pointer-events: auto;
+  }
+
+  .pswp.lb .pswp__lb-top {
+    top: 0;
+    height: var(--lb-top);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 clamp(1rem, 3vw, 2.25rem);
+    padding-top: env(safe-area-inset-top);
+    box-shadow: 0 1px 0 rgba(242, 238, 230, 0.08);
+    transform: translateY(-100%);
+  }
+
+  .pswp.lb .pswp__lb-bottom {
+    bottom: 0;
+    height: var(--lb-bottom);
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    padding: 0 clamp(1rem, 3vw, 2.25rem) env(safe-area-inset-bottom);
+    box-shadow: 0 -1px 0 rgba(242, 238, 230, 0.08);
+    transform: translateY(100%);
+  }
+
+  .pswp.lb.pswp--ui-visible .pswp__lb-top,
+  .pswp.lb.pswp--ui-visible .pswp__lb-bottom {
+    transform: none;
+  }
+
+  .pswp.lb .lb-slate,
+  .pswp.lb .lb-counter,
+  .pswp.lb .lb-close,
+  .pswp.lb .lb-nav,
+  .pswp.lb .lb-caption {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: var(--lb-fg);
+  }
+
+  .pswp.lb .lb-slate {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    color: var(--lb-dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pswp.lb .lb-slate span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pswp.lb .lb-rec {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--crimson);
+    box-shadow: 0 0 10px rgba(192, 50, 33, 0.8);
+    animation: lb-rec 1.6s steps(2, jump-none) infinite;
+  }
+
+  @keyframes lb-rec {
+    50% { opacity: 0.25; }
+  }
+
+  .pswp.lb .lb-counter {
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pswp.lb .lb-sep {
+    color: var(--crimson);
+    margin: 0 0.6em;
+  }
+
+  .pswp.lb .lb-total {
+    color: var(--lb-dim);
+  }
+
+  .pswp.lb button {
+    appearance: none;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .pswp.lb .lb-close {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.6rem 0;
+    opacity: 0.85;
+    transition: opacity 0.3s ease, color 0.3s ease;
+  }
+
+  .pswp.lb .lb-x {
+    position: relative;
+    width: 22px;
+    height: 22px;
+  }
+
+  .pswp.lb .lb-x::before,
+  .pswp.lb .lb-x::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1.5px;
+    background: currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pswp.lb .lb-x::after {
+    transform: rotate(-45deg);
+  }
+
+  .pswp.lb .lb-close:hover,
+  .pswp.lb .lb-close:focus-visible {
+    opacity: 1;
+    color: var(--crimson);
+  }
+
+  .pswp.lb .lb-close:hover .lb-x::before {
+    transform: rotate(135deg);
+  }
+
+  .pswp.lb .lb-close:hover .lb-x::after {
+    transform: rotate(45deg);
+  }
+
+  /* ---------- bottom bar: progress, caption, filmstrip ---------- */
+
+  .pswp.lb .lb-progress {
+    height: 1px;
+    margin: 0 calc(-1 * clamp(1rem, 3vw, 2.25rem));
+    background: rgba(242, 238, 230, 0.12);
+  }
+
+  .pswp.lb .lb-progress span {
+    display: block;
+    height: 100%;
+    background: var(--crimson);
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pswp.lb .lb-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.25rem;
+    min-height: 52px;
+  }
+
+  .pswp.lb .lb-caption {
+    text-align: center;
+    color: var(--lb-dim);
+    letter-spacing: 0.18em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  .pswp.lb .lb-caption.is-in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.6s ease 0.1s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+  }
+
+  .pswp.lb .lb-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.75rem 0;
+    opacity: 0.8;
+    transition: opacity 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  }
+
+  .pswp.lb .lb-nav:hover,
+  .pswp.lb .lb-nav:focus-visible {
+    opacity: 1;
+    color: var(--crimson);
+  }
+
+  .pswp.lb .lb-prev:hover {
+    transform: translateX(-3px);
+  }
+
+  .pswp.lb .lb-next:hover {
+    transform: translateX(3px);
+  }
+
+  /* 35mm strip: sprocket holes above and below the frames */
+  .pswp.lb .lb-strip {
+    --hole: rgba(242, 238, 230, 0.16);
+    position: relative;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    padding: 12px 2px;
+    margin-bottom: 10px;
+    background:
+      repeating-linear-gradient(90deg, var(--hole) 0 7px, transparent 7px 16px) top 3px left 0 / 100% 4px no-repeat,
+      repeating-linear-gradient(90deg, var(--hole) 0 7px, transparent 7px 16px) bottom 3px left 0 / 100% 4px no-repeat,
+      #0f0d0b;
+    scroll-snap-type: x proximity;
+  }
+
+  .pswp.lb .lb-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pswp.lb .lb-frame {
+    position: relative;
+    flex: none;
+    height: 52px;
+    aspect-ratio: 3 / 2;
+    padding: 0;
+    overflow: hidden;
+    background: #1c1916;
+    outline: 1px solid rgba(242, 238, 230, 0.1);
+    opacity: 0.45;
+    filter: grayscale(60%);
+    scroll-snap-align: center;
+    transition: opacity 0.35s ease, filter 0.35s ease, outline-color 0.35s ease;
+  }
+
+  /* thumbnails show the whole picture, never cropped */
+  .pswp.lb .lb-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .pswp.lb .lb-frame:hover,
+  .pswp.lb .lb-frame:focus-visible {
+    opacity: 0.85;
+    filter: none;
+  }
+
+  .pswp.lb .lb-frame.is-active {
+    opacity: 1;
+    filter: none;
+    outline: 1.5px solid var(--crimson);
+  }
+
+  .pswp.lb .lb-frame--video::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 0;
+    height: 0;
+    border-left: 11px solid var(--lb-fg);
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.8));
+  }
+
+  /* one picture: no counter, arrows or filmstrip */
+  .pswp.lb--single .lb-counter,
+  .pswp.lb--single .lb-nav,
+  .pswp.lb--single .lb-strip,
+  .pswp.lb--single .lb-progress {
+    visibility: hidden;
+  }
+
+  .pswp.lb--single .lb-strip,
+  .pswp.lb--single .lb-progress {
+    display: none;
+  }
+
+  /* ---------- video ---------- */
+
+  .pswp.lb .lb-video-wrap {
+    position: absolute;
+    inset: var(--lb-top) var(--lb-side) var(--lb-bottom);
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+
+  .pswp.lb .lb-video {
+    width: min(100%, calc((100dvh - var(--lb-top) - var(--lb-bottom)) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    background: #000;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    pointer-events: auto;
+  }
+
+  .pswp.lb .lb-video iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* ---------- small screens ---------- */
+
+  @media (max-width: 699px) {
+    .pswp.lb .lb-close-text,
+    .pswp.lb .lb-nav-text {
+      display: none;
+    }
+
+    .pswp.lb .pswp__lb-top {
+      grid-template-columns: 1fr auto auto;
+    }
+
+    .pswp.lb .lb-counter {
+      font-size: 0.72rem;
+    }
+
+    .pswp.lb .lb-nav {
+      font-size: 1rem;
+      padding: 0.75rem 0.4rem;
+    }
+
+    .pswp.lb .lb-row {
+      min-height: 44px;
+      gap: 0.75rem;
+    }
+
+    .pswp.lb .lb-frame {
+      height: 44px;
+    }
+  }
+
+  /* phones held sideways: thin bars, no filmstrip */
+  .pswp.lb.lb--compact .lb-strip {
+    display: none;
+  }
+
+  .pswp.lb.lb--compact .lb-row {
+    min-height: 0;
+    height: calc(var(--lb-bottom) - 1px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pswp.lb .lb-rec {
+      animation: none;
+    }
+  }
+</style>

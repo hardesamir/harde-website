@@ -352,6 +352,12 @@ h3 {
   position: relative;
 }
 
+.letterbox-open {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .letterbox-frame img {
   display: block;
   width: 100%;

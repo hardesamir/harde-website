@@ -1,6 +1,7 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { lightboxAttrs } from '../../utils/lightbox';
 
 const allImages = Object.entries(
   import.meta.glob<{ default: ImageMetadata }>('../../assets/gallery/*.jpg', { eager: true })
@@ -8,12 +9,12 @@ const allImages = Object.entries(
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([, m]) => m.default);
 
-// full-size variants for the PhotoSwipe lightbox (needs intrinsic dimensions)
+// each photo opens in the site's cinema viewer (Lightbox.astro)
 const items = await Promise.all(
-  allImages.map(async (img) => {
-    const full = await getImage({ src: img, width: Math.min(img.width, 1600), format: 'webp' });
-    return { img, full };
-  })
+  allImages.map(async (img) => ({
+    img,
+    lb: await lightboxAttrs(img, 'gallery', 'Harde Samir Murshid — stills archive'),
+  }))
 );
 
 // round-robin into three columns; each column scrolls at its own parallax speed
@@ -22,19 +23,11 @@ items.forEach((item, i) => columns[i % 3].push(item));
 const speeds = [-40, 40, -70];
 ---
 
-<div class="gallery-grid" id="pswp-gallery" data-gallery>
+<div class="gallery-grid" data-gallery>
   {columns.map((column, ci) => (
     <div class="gallery-column" data-gallery-col data-speed={speeds[ci]}>
-      {column.map(({ img, full }) => (
-        <a
-          href={full.src}
-          data-pswp-width={full.attributes.width}
-          data-pswp-height={full.attributes.height}
-          target="_blank"
-          rel="noreferrer"
-          class="gallery-item"
-          data-cursor="view"
-        >
+      {column.map(({ img, lb }) => (
+        <a {...lb} class="gallery-item">
           <Image
             src={img}
             alt="Photography still of Harde Samir Murshid"
@@ -106,27 +99,3 @@ const speeds = [-40, 40, -70];
   }
 </style>
 
-<script>
-  import PhotoSwipeLightbox from 'photoswipe/lightbox';
-  import 'photoswipe/style.css';
-
-  let lightbox: PhotoSwipeLightbox | null = null;
-
-  function initLightbox() {
-    if (!document.querySelector('#pswp-gallery')) return;
-    lightbox = new PhotoSwipeLightbox({
-      gallery: '#pswp-gallery',
-      children: 'a.gallery-item',
-      pswpModule: () => import('photoswipe'),
-      bgOpacity: 0.96,
-    });
-    lightbox.init();
-  }
-
-  initLightbox();
-  document.addEventListener('astro:page-load', initLightbox);
-  document.addEventListener('astro:before-swap', () => {
-    lightbox?.destroy();
-    lightbox = null;
-  });
-</script>

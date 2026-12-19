@@ -4,8 +4,10 @@ import SectionLabel from '../SectionLabel.astro';
 import profile from '../../data/profile.json';
 import homepage from '../../data/homepage.json';
 import { resolveImage } from '../../utils/images';
+import { lightboxAttrs } from '../../utils/lightbox';
 
 const portrait = resolveImage(homepage.portrait);
+const portraitLink = await lightboxAttrs(portrait, 'portrait', `${profile.name} — b. 1989, ${profile.birthPlace}`);
 ---
 
 <section class="section about" id="about">
@@ -14,14 +16,16 @@ const portrait = resolveImage(homepage.portrait);
 
     <div class="about-grid">
       <div class="about-portrait" data-reveal="wipe">
-        <Image
-          src={portrait}
-          alt={`${profile.name} — portrait`}
-          widths={[480, 720, 960]}
-          sizes="(max-width: 900px) 100vw, 40vw"
-          formats={['avif', 'webp']}
-          loading="lazy"
-        />
+        <a {...portraitLink} class="portrait-open">
+          <Image
+            src={portrait}
+            alt={`${profile.name} — portrait`}
+            widths={[480, 720, 960]}
+            sizes="(max-width: 900px) 100vw, 40vw"
+            formats={['avif', 'webp']}
+            loading="lazy"
+          />
+        </a>
         <p class="mono-label portrait-caption">
           b. 1989 — {profile.birthPlace}
         </p>
@@ -60,6 +64,10 @@ const portrait = resolveImage(homepage.portrait);
   .about-portrait {
     position: sticky;
     top: 7rem;
+  }
+
+  .portrait-open {
+    display: block;
   }
 
   .about-portrait img {
