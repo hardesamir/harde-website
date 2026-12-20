@@ -1,5 +1,7 @@
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { useT } from '../i18n/t';
+import type { Locale } from '../i18n/locales';
 
 /**
  * Attributes that turn an <a> into a cinematic-viewer trigger.
@@ -10,7 +12,8 @@ import type { ImageMetadata } from 'astro';
  * visitors can swipe from one to the next. The href stays a real full-size
  * image, so the link still works without JavaScript.
  */
-export async function lightboxAttrs(img: ImageMetadata, group: string, caption = '') {
+export async function lightboxAttrs(img: ImageMetadata, group: string, caption = '', locale: Locale = 'en') {
+  const t = useT(locale);
   const [full, thumb] = await Promise.all([
     getImage({ src: img, width: Math.min(img.width, 2200), format: 'webp' }),
     getImage({ src: img, width: 200, format: 'webp' }),
@@ -23,7 +26,7 @@ export async function lightboxAttrs(img: ImageMetadata, group: string, caption =
     'data-lb-thumb': thumb.src,
     'data-lb-caption': caption,
     'data-cursor': 'view',
-    'aria-label': caption ? `Open “${caption}” in the viewer` : 'Open image in the viewer',
+    'aria-label': t('lightbox_openAria', { caption: caption || t('lightbox_frame') }),
   };
 }
 
@@ -33,8 +36,10 @@ export async function lightboxVideoAttrs(
   group: string,
   caption: string,
   embedUrl: string,
-  pageUrl: string
+  pageUrl: string,
+  locale: Locale = 'en'
 ) {
+  const t = useT(locale);
   const thumb = await getImage({ src: cover, width: 200, format: 'webp' });
   return {
     href: pageUrl,
@@ -45,6 +50,6 @@ export async function lightboxVideoAttrs(
     'data-lb-thumb': thumb.src,
     'data-lb-caption': caption,
     'data-cursor': 'view',
-    'aria-label': `Play “${caption}” in the viewer`,
+    'aria-label': t('lightbox_playAria', { caption }),
   };
 }

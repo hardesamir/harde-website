@@ -1,17 +1,20 @@
 ---
 import { Image } from 'astro:assets';
 import SectionLabel from '../SectionLabel.astro';
-import homepage from '../../data/homepage.json';
 import { resolveImage } from '../../utils/images';
 import { lightboxAttrs } from '../../utils/lightbox';
+import { getLocale, useT, content } from '../../i18n/t';
 
+const locale = getLocale(Astro);
+const t = useT(locale);
+const { homepage } = content(locale);
 const works = await Promise.all(
   homepage.works.map(async (work) => {
     const image = resolveImage(work.image);
     return {
       ...work,
       image,
-      lb: await lightboxAttrs(image, 'works', `${work.title} · ${work.year} · ${work.role}`),
+      lb: await lightboxAttrs(image, 'works', `${work.title} · ${work.year} · ${work.role}`, locale),
     };
   })
 );
@@ -19,7 +22,7 @@ const works = await Promise.all(
 
 <section class="section works" id="works">
   <div class="container">
-    <SectionLabel num="04" label="Selected Works" />
+    <SectionLabel num="04" label={t('works_label')} />
 
     <div class="works-grid">
       {works.map((work) => (
@@ -32,7 +35,7 @@ const works = await Promise.all(
             <a {...work.lb} class="work-open">
               <Image
                 src={work.image}
-                alt={`${work.title} — poster`}
+                alt={t('works_posterAlt', { title: work.title })}
                 widths={[480, 800, 1200]}
                 sizes="(max-width: 900px) 100vw, 50vw"
                 formats={['avif', 'webp']}
@@ -82,7 +85,7 @@ const works = await Promise.all(
   .work-award {
     position: absolute;
     top: 1rem;
-    left: 1rem;
+    inset-inline-start: 1rem;
     background: var(--crimson);
     color: #f2eee6;
     padding: 0.5rem 0.9rem;

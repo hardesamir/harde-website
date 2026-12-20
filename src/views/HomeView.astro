@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Preloader from '../components/Preloader.astro';
+import Marquee from '../components/Marquee.astro';
+import Letterbox from '../components/Letterbox.astro';
+import Hero from '../components/home/Hero.astro';
+import About from '../components/home/About.astro';
+import FilmReel from '../components/home/FilmReel.astro';
+import FeaturedWorks from '../components/home/FeaturedWorks.astro';
+import GalleryTeaser from '../components/home/GalleryTeaser.astro';
+import Contact from '../components/home/Contact.astro';
+import Press from '../components/home/Press.astro';
+import { resolveImage } from '../utils/images';
+import { getLocale, useT, content } from '../i18n/t';
+
+const locale = getLocale(Astro);
+const t = useT(locale);
+const { profile, homepage } = content(locale);
+const [letterboxA, letterboxB] = homepage.letterboxes;
+const sara = homepage.works[0]?.title ?? '“Sara”';
+const halla = homepage.works[1]?.title ?? '“A Halla Way”';
+---
+
+<Base title={t('home_metaTitle')} description={t('home_metaDescription')}>
+  <Preloader />
+  <Hero />
+  <About />
+  {letterboxA && (
+    <Letterbox image={resolveImage(letterboxA.image)} alt={t('letterbox_altA')} caption={letterboxA.caption} />
+  )}
+  <FilmReel />
+  <Marquee items={[sara, t('marquee_kdocs'), t('marquee_fifdh'), halla, t('marquee_awards'), profile.tagline]} />
+  <FeaturedWorks />
+  <Press />
+  <GalleryTeaser />
+  {letterboxB && (
+    <Letterbox image={resolveImage(letterboxB.image)} alt={t('letterbox_altB')} caption={letterboxB.caption} />
+  )}
+  <Contact />
+</Base>

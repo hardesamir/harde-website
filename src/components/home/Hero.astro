@@ -1,8 +1,12 @@
 ---
 import { Image } from 'astro:assets';
-import profile from '../../data/profile.json';
-import homepage from '../../data/homepage.json';
 import { resolveImage } from '../../utils/images';
+import { getLocale, useT, content } from '../../i18n/t';
+import { localePath } from '../../i18n/locales';
+
+const locale = getLocale(Astro);
+const t = useT(locale);
+const { profile, homepage } = content(locale);
 
 const heroImage = resolveImage(homepage.heroImage);
 ---
@@ -22,27 +26,27 @@ const heroImage = resolveImage(homepage.heroImage);
 
   <div class="container hero-content">
     <p class="mono-label hero-slate" data-hero-slate>
-      Scene 01 <span class="slate-sep">/</span> {profile.location}
+      {t('hero_scene')} <span class="slate-sep">/</span> {profile.location}
     </p>
 
     <h1 class="display-xl hero-name" data-hero-name>
-      {profile.name.split(' ').map((word) => (
+      {profile.shortName.split(' ').map((word) => (
         <span class="hero-word">{word}</span>
       ))}
     </h1>
 
     <div class="hero-sub" data-hero-sub>
-      <p class="caps-label hero-role">{profile.roles.join(' — ').toUpperCase()}</p>
+      <p class="caps-label hero-role">{profile.roles.join(' — ').toLocaleUpperCase(locale)}</p>
       <p class="lede hero-desc">{profile.heroDescription}</p>
       <div class="hero-ctas">
-        <a href="/gallery/" class="btn">View Gallery <span class="arrow">→</span></a>
-        <a href="/#works" class="btn">Selected Works <span class="arrow">→</span></a>
+        <a href={localePath(locale, '/gallery/')} class="btn">{t('hero_viewGallery')} <span class="arrow">→</span></a>
+        <a href={localePath(locale, '/#works')} class="btn">{t('hero_selectedWorks')} <span class="arrow">→</span></a>
       </div>
     </div>
   </div>
 
   <div class="hero-scroll mono-label" data-hero-scroll aria-hidden="true">
-    <span>Scroll</span>
+    <span>{t('hero_scroll')}</span>
     <span class="scroll-line"></span>
   </div>
 </section>
@@ -102,7 +106,7 @@ const heroImage = resolveImage(homepage.heroImage);
 
   .hero-word {
     display: inline-block;
-    margin-right: 0.22em;
+    margin-inline-end: 0.22em;
   }
 
   .hero-sub {
@@ -124,7 +128,7 @@ const heroImage = resolveImage(homepage.heroImage);
 
   .hero-scroll {
     position: absolute;
-    right: var(--gutter);
+    inset-inline-end: var(--gutter);
     bottom: clamp(4rem, 9vh, 7rem);
     z-index: 1;
     display: flex;

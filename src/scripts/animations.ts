@@ -52,13 +52,17 @@ function playHeroIntro() {
   const name = document.querySelector('[data-hero-name]');
   if (!name) return;
 
-  const split = SplitText.create(name, { type: 'chars,words', mask: 'chars' });
+  // Arabic-script letters join, so split those names by word, not by letter
+  const joined = document.documentElement.dir === 'rtl';
+  const split = SplitText.create(name, joined
+    ? { type: 'words', mask: 'words' }
+    : { type: 'chars,words', mask: 'chars' });
   const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
 
-  tl.from(split.chars, {
+  tl.from(joined ? split.words : split.chars, {
     yPercent: 115,
     duration: 1.1,
-    stagger: 0.028,
+    stagger: joined ? 0.12 : 0.028,
   })
     .from('[data-hero-slate]', { autoAlpha: 0, y: -14, duration: 0.7 }, '-=0.7')
     .from('[data-hero-sub] > *', { autoAlpha: 0, y: 28, duration: 0.8, stagger: 0.12 }, '-=0.5')
@@ -216,9 +220,11 @@ function initFilmReel(isDesktop: boolean) {
     // pinned cinematic scroll: page scroll drives the reel horizontally
     viewport.style.overflowX = 'visible';
     const distance = () => track.scrollWidth - viewport.clientWidth;
+    // right-to-left pages start at the right edge, so the reel travels the other way
+    const dirSign = document.documentElement.dir === 'rtl' ? 1 : -1;
 
     gsap.to(track, {
-      x: () => -distance(),
+      x: () => dirSign * distance(),
       ease: 'none',
       scrollTrigger: {
         trigger: section,
@@ -234,7 +240,8 @@ function initFilmReel(isDesktop: boolean) {
     // native swipe with scroll-snap; progress bar mirrors scrollLeft
     const onScroll = () => {
       const max = viewport.scrollWidth - viewport.clientWidth;
-      setProgress(max > 0 ? viewport.scrollLeft / max : 0);
+      // scrollLeft runs negative on right-to-left pages
+      setProgress(max > 0 ? Math.abs(viewport.scrollLeft) / max : 0);
     };
     viewport.addEventListener('scroll', onScroll, { passive: true });
     cleanups.push(() => viewport.removeEventListener('scroll', onScroll));

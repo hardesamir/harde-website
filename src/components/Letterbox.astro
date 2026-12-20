@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { lightboxAttrs } from '../utils/lightbox';
+import { getLocale } from '../i18n/t';
 
 interface Props {
   image: ImageMetadata;
@@ -9,7 +10,7 @@ interface Props {
   caption?: string;
 }
 const { image, alt, caption } = Astro.props;
-const link = await lightboxAttrs(image, 'stills', caption || alt);
+const link = await lightboxAttrs(image, 'stills', caption || alt, getLocale(Astro));
 ---
 
 <div class="letterbox" data-letterbox>

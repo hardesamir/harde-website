@@ -1,5 +1,8 @@
 ---
 import music from '../data/music.json';
+import { getLocale, useT } from '../i18n/t';
+
+const t = useT(getLocale(Astro));
 
 const active = music.enabled && music.file;
 ---
@@ -10,9 +13,11 @@ const active = music.enabled && music.file;
       <button
         class="music-toggle"
         aria-pressed="false"
-        aria-label="Turn sound on"
+        aria-label={t('sound_on')}
         data-music-toggle
         data-src={music.file}
+        data-label-on={t('sound_on')}
+        data-label-off={t('sound_off')}
       >
         <span class="eq" aria-hidden="true">
           <i />
@@ -20,7 +25,7 @@ const active = music.enabled && music.file;
           <i />
           <i />
         </span>
-        <span class="mono-label">{music.label}</span>
+        <span class="mono-label">{t('sound_label')}</span>
       </button>
     </div>
   )
@@ -29,7 +34,7 @@ const active = music.enabled && music.file;
 <style>
   .music-player {
     position: fixed;
-    left: var(--gutter);
+    inset-inline-start: var(--gutter);
     bottom: 1.5rem;
     z-index: 9000;
   }
@@ -146,7 +151,7 @@ const active = music.enabled && music.file;
 
   function setUi(btn: HTMLButtonElement, playing: boolean) {
     btn.setAttribute('aria-pressed', String(playing));
-    btn.setAttribute('aria-label', playing ? 'Turn sound off' : 'Turn sound on');
+    btn.setAttribute('aria-label', (playing ? btn.dataset.labelOff : btn.dataset.labelOn) || (playing ? 'Turn sound off' : 'Turn sound on'));
   }
 
   function ensureAudio(src: string | undefined) {

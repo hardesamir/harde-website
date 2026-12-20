@@ -24,6 +24,20 @@
   --ease-cine: cubic-bezier(0.65, 0.05, 0.36, 1);
 }
 
+/* Pages in Arabic script (Sorani, Arabic, Persian) and Korean add that script's fonts.
+   Latin text on those pages still uses the Latin fonts; other pages never load these. */
+:root:is(:lang(ar), :lang(fa), :lang(ckb)) {
+  --font-display: 'Fraunces Variable', 'Fraunces', 'Noto Naskh Arabic', Georgia, serif;
+  --font-body: 'Archivo Variable', 'Archivo', 'Vazirmatn Variable', system-ui, sans-serif;
+  --font-mono: 'Space Mono', 'Vazirmatn Variable', 'Courier New', monospace;
+}
+
+:root:lang(ko) {
+  --font-display: 'Fraunces Variable', 'Fraunces', 'Noto Serif KR', Georgia, serif;
+  --font-body: 'Archivo Variable', 'Archivo', 'Noto Sans KR', system-ui, sans-serif;
+  --font-mono: 'Space Mono', 'Noto Sans KR', 'Courier New', monospace;
+}
+
 /* ---------- dark mode ----------
    Only the light "paper" surfaces re-skin; .theme-ink screening-room
    sections stay dark in both modes (overridden below because they
@@ -272,7 +286,7 @@ h3 {
 .marquee-track {
   display: inline-flex;
   gap: 3rem;
-  padding-right: 3rem;
+  padding-inline-end: 3rem;
   animation: marquee-scroll 28s linear infinite;
   will-change: transform;
 }
@@ -304,6 +318,17 @@ h3 {
 @keyframes marquee-scroll {
   to {
     transform: translateX(-50%);
+  }
+}
+
+/* right-to-left pages: the strip starts on the right, so it runs the other way */
+[dir='rtl'] .marquee-track {
+  animation-name: marquee-scroll-rtl;
+}
+
+@keyframes marquee-scroll-rtl {
+  to {
+    transform: translateX(50%);
   }
 }
 
@@ -509,4 +534,71 @@ html.js:not(.reduced-motion) [data-reveal='wipe'] {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ============================================================
+   LANGUAGES
+   ============================================================ */
+
+/* arrows point the way the page reads */
+[dir='rtl'] .btn .arrow,
+[dir='rtl'] .press-arrow,
+[dir='rtl'] .item-arrow {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .btn:hover .arrow {
+  transform: scaleX(-1) translateX(4px);
+}
+
+/* Arabic script (Sorani, Arabic, Persian): letters join, so no tracking and no capitals;
+   taller lines for the script's ascenders and descenders */
+:is(:lang(ar), :lang(fa), :lang(ckb)) * {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+:is(:lang(ar), :lang(fa), :lang(ckb)) body {
+  line-height: 1.85;
+}
+
+:is(:lang(ar), :lang(fa), :lang(ckb)) :is(h1, h2, h3) {
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+:is(:lang(ar), :lang(fa), :lang(ckb)) .display-xl {
+  font-size: clamp(2.75rem, 9vw, 8rem);
+}
+
+:is(:lang(ar), :lang(fa), :lang(ckb)) .mono-label {
+  font-size: 0.85rem;
+}
+
+:is(:lang(ar), :lang(fa), :lang(ckb)) .caps-label {
+  font-size: 0.9rem;
+}
+
+/* Korean: no capitals to set, lighter tracking, a little more leading */
+:lang(ko) .mono-label,
+:lang(ko) .caps-label {
+  letter-spacing: 0.06em;
+}
+
+:lang(ko) :is(h1, h2, h3) {
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+:lang(ko) body {
+  word-break: keep-all;
+}
+
+/* text in another script inside a page (headlines in their original language, e-mail,
+   phone) keeps its own direction */
+[dir='rtl'] [lang='en'],
+[dir='rtl'] [lang='ko'] {
+  unicode-bidi: isolate;
 }

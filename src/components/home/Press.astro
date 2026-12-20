@@ -1,29 +1,34 @@
 ---
 import { Image } from 'astro:assets';
 import SectionLabel from '../SectionLabel.astro';
-import { featuredPress, formatPressDate } from '../../utils/press';
+import { pressFor, formatPressDate } from '../../utils/press';
 import fifdhPoster from '../../assets/posters/sara_fifdh.jpg';
 import { lightboxAttrs } from '../../utils/lightbox';
+import { getLocale, useT } from '../../i18n/t';
+import { localePath } from '../../i18n/locales';
 
-const posterLink = await lightboxAttrs(fifdhPoster, 'press-poster', 'Sara — selected for FIFDH Geneva Impact Days 2027');
+const locale = getLocale(Astro);
+const t = useT(locale);
+const featuredPress = pressFor(locale).featured;
+const posterLink = await lightboxAttrs(fifdhPoster, 'press-poster', t('press_posterCaption'), locale);
 ---
 
 <section class="section press-strip" id="press">
   <div class="container">
-    <SectionLabel num="05" label="Press & Festivals" />
+    <SectionLabel num="05" label={t('press_label')} />
 
     <div class="press-head">
-      <h2 class="display-lg" data-split>Sara, from Goyang to Geneva.</h2>
-      <a href="/press/" class="btn" data-reveal="rise">
-        All press <span class="arrow">→</span>
+      <h2 class="display-lg" data-split>{t('press_homeTitle')}</h2>
+      <a href={localePath(locale, '/press/')} class="btn" data-reveal="rise">
+        {t('press_allPress')} <span class="arrow">→</span>
       </a>
     </div>
 
     <div class="press-layout">
-    <a {...posterLink} data-lb-title="Press & Festivals" class="press-poster" data-reveal="wipe">
+    <a {...posterLink} data-lb-title={t('lightbox_group_press')} class="press-poster" data-reveal="wipe">
       <Image
         src={fifdhPoster}
-        alt="Sara poster — selected for FIFDH Geneva Impact Days, one of 12 projects, Geneva 7–9 March 2027. Directed by Harde Samir."
+        alt={t('press_posterAlt')}
         widths={[400, 640, 1006]}
         sizes="(max-width: 900px) 100vw, 34vw"
         formats={['avif', 'webp']}
@@ -36,9 +41,9 @@ const posterLink = await lightboxAttrs(fifdhPoster, 'press-poster', 'Sara — se
         <li class="press-item" data-reveal="rise">
           <p class="mono-label press-outlet">
             {item.outlet}
-            {item.date && <span class="press-date"> — {formatPressDate(item.date)}</span>}
+            {item.date && <span class="press-date"> — {formatPressDate(item.date, locale)}</span>}
           </p>
-          <h3 class="press-title">
+          <h3 class="press-title" lang={item.lang}>
             <a href={item.url} target="_blank" rel="noopener" hreflang={item.lang}>
               {item.title} <span class="press-arrow" aria-hidden="true">↗</span>
             </a>

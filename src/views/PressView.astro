@@ -1,0 +1,449 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { pressFor, formatPressDate } from '../utils/press';
+import { getLocale, useT, names } from '../i18n/t';
+import { lightboxAttrs, lightboxVideoAttrs } from '../utils/lightbox';
+import trailerStill from '../assets/gallery/photo_18_2025-07-17_17-56-25.jpg';
+
+import mainPoster from '../assets/posters/sara_chalk.jpg';
+import wallPoster from '../assets/posters/sara.jpg';
+import fifdhPoster from '../assets/posters/sara_fifdh.jpg';
+
+const locale = getLocale(Astro);
+const t = useT(locale);
+const name = names(locale).short;
+const press = pressFor(locale);
+const film = t('pressPage_filmTitle');
+
+const posters = [
+  { src: mainPoster, label: t('poster_main'), alt: t('poster_mainAlt') },
+  { src: wallPoster, label: t('poster_wall'), alt: t('poster_wallAlt') },
+  { src: fifdhPoster, label: t('poster_fifdh'), alt: t('press_posterAlt') },
+];
+
+// every poster and the trailer open together in the cinema viewer
+const posterLinks = await Promise.all(
+  posters.map((p) => lightboxAttrs(p.src, 'sara', `${film} — ${p.label}`, locale))
+);
+const trailerLink = await lightboxVideoAttrs(
+  trailerStill,
+  'sara',
+  t('pressPage_trailer'),
+  'https://player.vimeo.com/video/1205432196?h=d33948950f&dnt=1',
+  'https://vimeo.com/1205432196/d33948950f',
+  locale
+);
+
+// each credit is a list of names, one per line; every name is isolated (<bdi>) so
+// Latin names keep their order inside right-to-left text
+const credits: [string, string[]][] = [
+  [t('credit_director'), [name]],
+  [t('credit_producers'), [name, 'Elaheh Nobakht']],
+  [t('credit_coproducer'), ['Saeed Sheidi Tekmedash']],
+  [t('credit_production'), t('credit_productionValue').split(' · ')],
+  [t('credit_cinematography'), ['Rasan Jalal']],
+  [t('credit_editing'), ['Mirko Mariwan']],
+  [t('credit_sound'), ['Azhwan Star']],
+  [t('credit_music'), ['Hadi Moradi']],
+  [t('credit_language'), [t('credit_languageValue')]],
+];
+---
+
+<Base title={t('pressPage_metaTitle')} description={t('pressPage_metaDescription')}>
+  <section class="section press-page">
+    <div class="container">
+      <header class="press-page-head">
+        <p class="mono-label press-slate" data-reveal="rise">{t('pressPage_slate')}</p>
+        <h1 class="display-xl" data-split>{t('pressPage_title')}</h1>
+        <p class="lede" data-reveal="rise">{t('pressPage_lede')}</p>
+      </header>
+
+      <article class="sara-feature" aria-labelledby="sara-title">
+        <a {...posterLinks[0]} class="sara-still" data-reveal="wipe">
+          <Image
+            src={mainPoster}
+            alt={posters[0].alt}
+            widths={[480, 864]}
+            sizes="(max-width: 900px) 100vw, 40vw"
+            formats={['avif', 'webp']}
+          />
+        </a>
+
+        <div class="sara-text">
+          <p class="mono-label sara-kicker" data-reveal="rise">{t('pressPage_kicker')}</p>
+          <h2 class="display-lg" id="sara-title" data-split>{film}</h2>
+          <p class="sara-tagline" data-reveal="rise">{t('pressPage_tagline')}</p>
+          <p data-reveal="rise">{t('pressPage_synopsis')}</p>
+
+          <ul class="sara-honours" data-reveal="rise">
+            <li><span class="honour-star">★</span> {t('pressPage_honourKdocs')}</li>
+            <li><span class="honour-star">★</span> {t('pressPage_honourFifdh')}</li>
+          </ul>
+
+          <dl class="sara-credits" data-reveal="rise">
+            {credits.map(([role, names]) => (
+              <div>
+                <dt class="mono-label">{role}</dt>
+                <dd>{names.map((n) => <span class="credit-name"><bdi>{n}</bdi></span>)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </article>
+
+      <section class="sara-posters" aria-labelledby="posters-title">
+        <h2 class="mono-label posters-title" id="posters-title" data-reveal="rise">{t('pressPage_posters')}</h2>
+        <div class="posters-grid">
+          {posters.map((poster, i) => (
+            <figure class="poster-card" data-reveal="rise">
+              <a {...posterLinks[i]}>
+                <Image
+                  src={poster.src}
+                  alt={poster.alt}
+                  widths={[400, 640, poster.src.width]}
+                  sizes="(max-width: 700px) 100vw, 33vw"
+                  formats={['avif', 'webp']}
+                  loading="lazy"
+                />
+              </a>
+              <figcaption class="mono-label">{poster.label}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <figure class="sara-trailer" data-reveal="rise">
+        <a {...trailerLink} class="trailer-frame">
+          <!-- soft ambient fill for the sides of the screen; the still itself is shown whole -->
+          <Image src={trailerStill} alt="" aria-hidden="true" class="trailer-ambient" widths={[480]} sizes="480px" formats={['webp']} loading="lazy" />
+          <Image
+            src={trailerStill}
+            alt={t('pressPage_trailerStillAlt')}
+            class="trailer-still"
+            widths={[480, 800, 1024]}
+            sizes="(max-width: 900px) 60vw, 30vw"
+            formats={['avif', 'webp']}
+            loading="lazy"
+          />
+          <span class="trailer-play">
+            <span class="play-ring" aria-hidden="true"><span class="play-tri"></span></span>
+            <span class="mono-label play-label">{t('pressPage_playTrailer')}</span>
+          </span>
+        </a>
+        <figcaption class="mono-label">{t('pressPage_trailer')}</figcaption>
+      </figure>
+
+      <div class="press-groups">
+        {press.groups.map((group) => (
+          <section class="press-group" aria-labelledby={`group-${group.key}`}>
+            <header class="group-head" data-reveal="rise">
+              <h2 class="display-md" id={`group-${group.key}`}>{group.label}</h2>
+              <p class="group-blurb">{group.blurb}</p>
+            </header>
+            <ul class="group-list">
+              {press.inGroup(group.key).map((item) => (
+                <li class="group-item" data-reveal="rise">
+                  <p class="mono-label item-meta">
+                    <span class="item-outlet">{item.outlet}</span>
+                    {item.date && <span> — {formatPressDate(item.date, locale)}</span>}
+                  </p>
+                  <h3 class="item-title" lang={item.lang}>
+                    <a href={item.url} target="_blank" rel="noopener" hreflang={item.lang}>
+                      {item.title} <span class="item-arrow" aria-hidden="true">↗</span>
+                    </a>
+                  </h3>
+                  <p class="item-summary">{item.summary}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .press-page {
+    padding-top: clamp(8rem, 16vh, 11rem);
+  }
+
+  .press-page-head {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .press-slate,
+  .sara-kicker,
+  .item-outlet {
+    color: var(--crimson);
+  }
+
+  .sara-feature {
+    display: grid;
+    grid-template-columns: minmax(260px, 2fr) 3fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  /* posters are always shown whole, at their own proportions */
+  .sara-still {
+    display: block;
+    background: var(--bone-deep);
+  }
+
+  .sara-still img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .sara-posters {
+    margin-top: clamp(4rem, 9vw, 7rem);
+  }
+
+  .posters-title {
+    color: var(--crimson);
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .posters-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    align-items: start;
+  }
+
+  .poster-card {
+    margin: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .poster-card a {
+    display: block;
+    background: var(--bone-deep);
+  }
+
+  .poster-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .poster-card figcaption {
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 700px) {
+    .posters-grid {
+      grid-template-columns: 1fr;
+      max-width: 520px;
+    }
+  }
+
+  .sara-text {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .sara-tagline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+  }
+
+  .sara-honours {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+    font-weight: 600;
+  }
+
+  .honour-star {
+    color: var(--crimson);
+    margin-inline-end: 0.35rem;
+  }
+
+  .sara-credits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 1rem 2rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.25rem;
+    margin: 0;
+  }
+
+  .sara-credits dt {
+    color: var(--ink-soft);
+    margin-bottom: 0.2rem;
+  }
+
+  .credit-name {
+    display: block;
+  }
+
+  .sara-credits dd {
+    margin: 0;
+  }
+
+  .sara-trailer {
+    margin: clamp(3rem, 7vw, 5rem) 0 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  /* a 16:9 screen; the still sits whole in the middle, the play button over it */
+  .trailer-frame {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #0b0a09;
+    color: #f2eee6;
+    text-decoration: none;
+  }
+
+  .trailer-ambient {
+    position: absolute;
+    inset: -10%;
+    width: 120%;
+    height: 120%;
+    object-fit: cover;
+    filter: blur(40px) brightness(0.45) saturate(1.2);
+  }
+
+  /* the still is always shown whole, centred in the screen */
+  .trailer-still {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 40px rgba(0, 0, 0, 0.6));
+  }
+
+  .trailer-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1rem;
+    background: radial-gradient(ellipse at center, rgba(11, 10, 9, 0.15), rgba(11, 10, 9, 0.55));
+    transition: background 0.5s var(--ease-out);
+  }
+
+  .play-ring {
+    display: grid;
+    place-items: center;
+    width: clamp(64px, 9vw, 96px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1.5px solid rgba(242, 238, 230, 0.85);
+    backdrop-filter: blur(4px);
+    background: rgba(11, 10, 9, 0.25);
+    transition: transform 0.5s var(--ease-out), background 0.5s var(--ease-out), border-color 0.5s var(--ease-out);
+  }
+
+  .play-tri {
+    width: 0;
+    height: 0;
+    margin-left: 12%;
+    border-left: clamp(16px, 2.2vw, 22px) solid #f2eee6;
+    border-top: clamp(10px, 1.4vw, 14px) solid transparent;
+    border-bottom: clamp(10px, 1.4vw, 14px) solid transparent;
+  }
+
+  .play-label {
+    color: #f2eee6;
+    letter-spacing: 0.28em;
+  }
+
+  .trailer-frame:hover .trailer-play,
+  .trailer-frame:focus-visible .trailer-play {
+    background: radial-gradient(ellipse at center, rgba(11, 10, 9, 0.05), rgba(11, 10, 9, 0.45));
+  }
+
+  .trailer-frame:hover .play-ring,
+  .trailer-frame:focus-visible .play-ring {
+    transform: scale(1.08);
+    background: var(--crimson);
+    border-color: var(--crimson);
+  }
+
+  .press-groups {
+    display: grid;
+    gap: clamp(4rem, 9vw, 7rem);
+    margin-top: clamp(4rem, 9vw, 7rem);
+  }
+
+  .group-head {
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .group-blurb,
+  .item-summary {
+    color: var(--ink-soft);
+    max-width: 60ch;
+  }
+
+  .group-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 2rem clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .group-item {
+    display: grid;
+    gap: 0.7rem;
+    align-content: start;
+    border-top: 1px solid var(--line);
+    padding-top: 1.25rem;
+  }
+
+  .item-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+    font-weight: 400;
+    line-height: 1.25;
+  }
+
+  .item-title a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--line);
+    transition: text-decoration-color 0.3s;
+  }
+
+  .item-title a:hover,
+  .item-title a:focus-visible {
+    text-decoration-color: currentColor;
+  }
+
+  .item-arrow {
+    color: var(--crimson);
+  }
+
+  @media (max-width: 900px) {
+    .sara-feature {
+      grid-template-columns: 1fr;
+    }
+
+    .sara-still {
+      max-width: 520px;
+    }
+  }
+</style>

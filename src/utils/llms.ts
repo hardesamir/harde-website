@@ -1,6 +1,8 @@
 import profile from '../data/profile.json';
 import filmography from '../data/filmography.json';
 import { pressGroups, itemsInGroup, formatPressDate } from './press';
+import { LOCALES, localeInfo, localePath } from '../i18n/locales';
+import { names } from '../i18n/t';
 
 // Builds the Markdown served at /llms.txt (summary) and /llms-full.txt (everything),
 // following the llmstxt.org format, from the same JSON the site and CMS use.
@@ -24,6 +26,20 @@ function header(): string[] {
     '- Director of the short film “A Halla Way” (2020), which received 10 international awards.',
     `- Languages: ${profile.contact.languages.join(', ')}.`,
     `- Official website: ${site}`,
+    '',
+  ];
+}
+
+function languages(): string[] {
+  return [
+    '## Languages',
+    '',
+    'The whole site is published in 10 languages, each at its own address (English is the default):',
+    '',
+    ...LOCALES.map((code) => {
+      const n = names(code);
+      return `- ${localeInfo[code].english} (${localeInfo[code].native}): ${site}${localePath(code, '/')} — name written ${n.short}${n.full !== n.short ? ` / ${n.full}` : ''}`;
+    }),
     '',
   ];
 }
@@ -67,6 +83,7 @@ export function llmsTxt(): string {
   return [
     ...header(),
     ...pages(),
+    ...languages(),
     ...press(['korea', 'geneva']),
     ...profiles(),
   ].join('\n');
@@ -93,6 +110,7 @@ export function llmsFullTxt(): string {
     ...profile.education.map((e) => `- ${e.years}: ${e.title} (${e.detail})`),
     '',
     ...pages(),
+    ...languages(),
     ...press(pressGroups.map((g) => g.key)),
     ...profiles(),
     '## Contact',

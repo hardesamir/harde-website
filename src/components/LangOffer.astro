@@ -1,0 +1,164 @@
+---
+/*
+ * "This site is also in <your language>" — shown once, never a redirect.
+ * If the visitor's browser prefers one of our languages and they are reading another,
+ * a slim note in their language offers the same page in it. Choosing or dismissing it
+ * (or using the language menu) is remembered in localStorage ('hs-lang').
+ */
+import en from '../i18n/locales/en.json';
+import { LOCALES, alternates, localeInfo } from '../i18n/locales';
+import { getLocale, useT } from '../i18n/t';
+
+const current = getLocale(Astro);
+const hrefs = Object.fromEntries(alternates(Astro.url.pathname).map((v) => [v.code, v.href]));
+const offers = LOCALES.map((code) => {
+  const t = useT(code);
+  return {
+    code,
+    dir: localeInfo[code].dir,
+    matches: localeInfo[code].matches,
+    text: t('offer_text'),
+    go: t('offer_go'),
+    dismiss: t('offer_dismiss'),
+    href: hrefs[code],
+  };
+});
+const fallbackDismiss = en.ui['offer_dismiss'];
+---
+
+<div class="lang-offer" data-lang-offer hidden>
+  <p class="lang-offer-text">
+    <span data-offer-text></span>
+    <a data-offer-go data-astro-reload href={hrefs[current]}></a>
+  </p>
+  <button type="button" class="lang-offer-close" data-offer-dismiss aria-label={fallbackDismiss}>
+    <span aria-hidden="true"></span>
+  </button>
+</div>
+
+<script is:inline define:vars={{ offers, current }}>
+  (function () {
+    var box = document.querySelector('[data-lang-offer]');
+    if (!box) return;
+    try {
+      if (localStorage.getItem('hs-lang')) return; // already chose or dismissed
+    } catch (e) {
+      return;
+    }
+    var prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).map(
+      function (l) { return String(l).toLowerCase(); }
+    );
+    var found = null;
+    for (var i = 0; i < prefs.length && !found; i++) {
+      for (var j = 0; j < offers.length && !found; j++) {
+        var o = offers[j];
+        for (var k = 0; k < o.matches.length; k++) {
+          var m = o.matches[k];
+          if (prefs[i] === m || prefs[i].indexOf(m + '-') === 0) { found = o; break; }
+        }
+      }
+    }
+    if (!found || found.code === current) return;
+
+    var remember = function (value) {
+      try { localStorage.setItem('hs-lang', value); } catch (e) {}
+    };
+    box.setAttribute('lang', found.code);
+    box.setAttribute('dir', found.dir);
+    box.querySelector('[data-offer-text]').textContent = found.text;
+    var go = box.querySelector('[data-offer-go]');
+    go.textContent = found.go;
+    go.setAttribute('href', found.href);
+    go.setAttribute('hreflang', found.code);
+    go.addEventListener('click', function () { remember(found.code); });
+    var close = box.querySelector('[data-offer-dismiss]');
+    close.setAttribute('aria-label', found.dismiss);
+    close.addEventListener('click', function () {
+      remember('dismissed');
+      box.classList.remove('is-in');
+      setTimeout(function () { box.hidden = true; }, 400);
+    });
+    box.hidden = false;
+    requestAnimationFrame(function () { box.classList.add('is-in'); });
+  })();
+</script>
+
+<style>
+  .lang-offer {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 1.25rem;
+    z-index: 9100;
+    margin-inline: auto;
+    width: fit-content;
+    max-width: min(92vw, 640px);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+    padding-inline: 1.25rem 0.75rem;
+    background: #12100e;
+    color: #f2eee6;
+    border: 1px solid rgba(242, 238, 230, 0.14);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+  }
+
+  .lang-offer.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .lang-offer[hidden] {
+    display: none;
+  }
+
+  .lang-offer-text {
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .lang-offer-text a {
+    margin-inline-start: 0.5rem;
+    color: var(--crimson);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+
+  .lang-offer-close {
+    position: relative;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    opacity: 0.7;
+  }
+
+  .lang-offer-close:hover {
+    opacity: 1;
+  }
+
+  .lang-offer-close span::before,
+  .lang-offer-close span::after {
+    content: '';
+    position: absolute;
+    inset: 50% 8px auto;
+    height: 1.5px;
+    background: currentColor;
+    transform: rotate(45deg);
+  }
+
+  .lang-offer-close span::after {
+    transform: rotate(-45deg);
+  }
+
+  /* clear the Sound button on phones */
+  @media (max-width: 700px) {
+    .lang-offer {
+      bottom: 4.5rem;
+    }
+  }
+</style>

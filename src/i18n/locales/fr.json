@@ -1,0 +1,378 @@
+{
+  "name": {
+    "short": "Harde Samir",
+    "full": "Harde Samir Murshid"
+  },
+  "ui": {
+    "lang_label": "Langue",
+    "offer_text": "Ce site existe aussi en français",
+    "offer_go": "Voir en français",
+    "offer_dismiss": "Ignorer",
+    "nav_about": "À propos",
+    "nav_filmography": "Filmographie",
+    "nav_works": "Œuvres",
+    "nav_press": "Presse",
+    "nav_gallery": "Galerie",
+    "nav_contact": "Contact",
+    "nav_mainLabel": "Navigation principale",
+    "nav_mobileLabel": "Navigation mobile",
+    "nav_menuOpen": "Ouvrir le menu",
+    "nav_menuClose": "Fermer le menu",
+    "nav_themeDark": "Passer au thème sombre",
+    "nav_themeLight": "Passer au thème clair",
+    "home_metaTitle": "{full} — Acteur et réalisateur",
+    "home_metaDescription": "{full} est un acteur et réalisateur kurde de Souleimaniye, qui fait dialoguer le théâtre traditionnel et le cinéma contemporain. Réalisateur du documentaire « Sara » (prix K-DOCS 2026, Impact Lab du FIFDH Genève 2027) et du court métrage primé « A Halla Way ».",
+    "hero_scene": "Scène 01",
+    "hero_viewGallery": "Voir la galerie",
+    "hero_selectedWorks": "Œuvres choisies",
+    "hero_scroll": "Défiler",
+    "about_label": "À propos",
+    "about_title": "Une vie mise en scène entre théâtre et cinéma.",
+    "about_born": "né en 1989",
+    "about_portraitAlt": "{name} — portrait",
+    "letterbox_altA": "Photogramme de {name}",
+    "letterbox_altB": "Image des coulisses",
+    "reel_label": "Filmographie",
+    "reel_title": "La bobine, jusqu’ici.",
+    "reel_hint": "Faites défiler ⟶",
+    "marquee_kdocs": "Prix K-DOCS 2026",
+    "marquee_fifdh": "FIFDH Genève 2027",
+    "marquee_awards": "10 prix internationaux",
+    "works_label": "Œuvres choisies",
+    "works_posterAlt": "{title} — affiche",
+    "press_label": "Presse et festivals",
+    "press_homeTitle": "Sara, de Goyang à Genève.",
+    "press_allPress": "Toute la presse",
+    "press_posterCaption": "Sara — en sélection aux Impact Days 2027 du FIFDH Genève",
+    "press_posterAlt": "Affiche de Sara — en sélection aux Impact Days du FIFDH Genève, l’un des 12 projets retenus, Genève, du 7 au 9 mars 2027. Réalisation : {name}.",
+    "gallery_label": "Galerie",
+    "gallery_teaserTitle": "Images et instants.",
+    "gallery_allPhotos": "Les {count} photos",
+    "gallery_caption": "{name} — sur scène et en tournage",
+    "gallery_archiveCaption": "{name} — archives photographiques",
+    "gallery_photoAlt": "Photographie de {name}",
+    "contact_label": "Contact",
+    "contact_title": "Générique de fin, ou nouveau départ.",
+    "contact_lede": "Pour le casting, les collaborations et les demandes professionnelles.",
+    "contact_email": "E-mail",
+    "contact_phone": "Téléphone",
+    "contact_basedIn": "Basé à",
+    "contact_languages": "Langues",
+    "contact_formSlate": "Scène 06 / Prise 01 — Votre message",
+    "contact_name": "Nom",
+    "contact_subject": "Projet / Objet",
+    "contact_message": "Message",
+    "contact_send": "Envoyer le message",
+    "footer_email": "E-mail",
+    "footer_copyright": "© {NAME} 2027",
+    "preloader_sub": "Un portfolio en long métrage",
+    "sound_label": "Son",
+    "sound_on": "Activer le son",
+    "sound_off": "Couper le son",
+    "cursor_view": "Voir",
+    "lightbox_close": "Fermer",
+    "lightbox_closeAria": "Fermer la visionneuse",
+    "lightbox_prev": "Préc.",
+    "lightbox_next": "Suiv.",
+    "lightbox_prevAria": "Précédent",
+    "lightbox_nextAria": "Suivant",
+    "lightbox_frame": "Image",
+    "lightbox_openAria": "Ouvrir « {caption} » dans la visionneuse",
+    "lightbox_playAria": "Lire « {caption} » dans la visionneuse",
+    "lightbox_group_works": "Œuvres choisies",
+    "lightbox_group_stills": "Images",
+    "lightbox_group_gallery": "Archives photographiques",
+    "lightbox_group_sara": "Sara — Affiches et bande-annonce",
+    "lightbox_group_portrait": "Portrait",
+    "lightbox_group_press": "Presse et festivals",
+    "pressPage_metaTitle": "Presse et festivals — {full}",
+    "pressPage_metaDescription": "Revue de presse du réalisateur kurde {name} et de son documentaire « Sara » : EBS Commissioning Pitch Award au K-DOCS 2026 (Corée du Sud) et sélection à l’Impact Lab du FIFDH 2027 (Genève, Suisse).",
+    "pressPage_slate": "Scène 05 / Presse et festivals",
+    "pressPage_title": "PRESSE",
+    "pressPage_lede": "Prix, sélections en festival et couverture médiatique du travail de {name} — de Goyang, en Corée du Sud, à Genève, en Suisse.",
+    "pressPage_kicker": "Long métrage documentaire · 2027 · Réalisé et produit par {name}",
+    "pressPage_filmTitle": "Sara",
+    "pressPage_tagline": "« Quand la mémoire s’efface, le corps se souvient — et l’art commence à parler. »",
+    "pressPage_synopsis": "Sara Yusif, sept ans, perd sa jambe droite et son frère lors d’un bombardement turc sur Qamichli, en Syrie. Contrainte de fuir en Irak avec sa famille kurde, elle subit plusieurs opérations, apprend à marcher avec une prothèse, retourne à l’école et se met à peindre pour exprimer des souvenirs qu’elle ne parvient pas à dire avec des mots. Peu à peu, son art devient la voix d’autres enfants touchés par la guerre, tandis que sa famille demande l’asile en Europe.",
+    "pressPage_honourKdocs": "EBS Commissioning Pitch Award (prix de pitch EBS) — K-DOCS 2026, Corée du Sud",
+    "pressPage_honourFifdh": "Sélection officielle — Impact Lab du FIFDH 2027, Genève",
+    "credit_director": "Réalisation",
+    "credit_producers": "Producteurs",
+    "credit_coproducer": "Coproducteur",
+    "credit_production": "Production",
+    "credit_cinematography": "Image",
+    "credit_editing": "Montage",
+    "credit_sound": "Son",
+    "credit_music": "Musique",
+    "credit_language": "Langue",
+    "credit_productionValue": "Elsa Image (Suisse) · Eli Image (Iran)",
+    "credit_languageValue": "Kurde, arabe (sous-titres anglais)",
+    "pressPage_posters": "Affiches",
+    "poster_main": "Affiche officielle",
+    "poster_wall": "Affiche officielle — le mur",
+    "poster_fifdh": "Impact Days du FIFDH Genève 2027",
+    "poster_mainAlt": "Affiche officielle de Sara — Sara, assise sur un asphalte fissuré, dessine une jambe à la craie ; le titre SARA est écrit au-dessus d’elle. Réalisation : {name} ; production : Elaheh Nobakht et {name}.",
+    "poster_wallAlt": "Affiche officielle de Sara — Sara se tient devant un mur bombardé couvert de ses dessins, un pinceau et sa prothèse de jambe à la main. Réalisation : {name} ; production : Elaheh Nobakht et {name}.",
+    "pressPage_trailer": "Sara — bande-annonce officielle",
+    "pressPage_playTrailer": "Lire la bande-annonce",
+    "pressPage_trailerStillAlt": "Sara au montage — une image de Sara Yusif sur l’écran de montage",
+    "galleryPage_metaTitle": "Galerie — {full}",
+    "galleryPage_metaDescription": "Photographies et instants de coulisses du travail sur scène et à l’écran de l’acteur et réalisateur kurde {full}.",
+    "galleryPage_slate": "Scène 05 / Archives photographiques",
+    "galleryPage_title": "GALERIE",
+    "galleryPage_lede": "Images et instants — sur scène, en tournage et entre deux prises."
+  },
+  "content": {
+    "profile": {
+      "tagline": "Acteur et réalisateur",
+      "heroDescription": "Entre formes théâtrales traditionnelles et langage cinématographique contemporain, un artiste voué à l’expression de la culture kurde et à un récit authentique.",
+      "roles": [
+        "Acteur",
+        "Réalisateur"
+      ],
+      "location": "Souleimaniye, région du Kurdistan, Irak",
+      "birthPlace": "Kirkouk, Kurdistan",
+      "bio": [
+        "Harde Samir Murshid est un acteur et réalisateur accompli, né le 31 janvier 1989 à Kirkouk, au Kurdistan. Son parcours artistique commence en 2009 avec son diplôme de l’Institut des beaux-arts de Souleimaniye, où il se spécialise en interprétation et acquiert les bases qui définiront sa carrière dans les arts de la scène.",
+        "Après ses études, Murshid s’impose comme une figure marquante du théâtre et du cinéma kurdes. Il tient notamment des premiers rôles dans des productions saluées comme « Shalir » et « Roméo et Juliette », qui témoignent de l’étendue de son registre et de son attachement au grand répertoire dramatique.",
+        "En 2016, Murshid élargit sa pratique artistique en entreprenant des études supérieures de cinéma, dont il sort diplômé en 2020 avec une spécialisation en réalisation. Son travail reflète un profond attachement à l’expression culturelle et au récit kurdes, et fait de lui un acteur important du développement de l’art kurde, sur la scène régionale comme internationale.",
+        "Son dernier film est Sara, un long métrage documentaire qu’il a réalisé et produit avec Elaheh Nobakht pour la société suisse Elsa Image. Le film suit Sara Yusif, une jeune Kurde de Qamichli qui a perdu sa jambe droite lors d’un bombardement turc en 2019 et vit aujourd’hui réfugiée à Souleimaniye, où elle reconstruit son enfance par la peinture. Sara a remporté l’EBS Commissioning Pitch Award au K-DOCS 2026, en Corée du Sud, et a été sélectionné pour l’Impact Lab 2027 du Festival du film et forum international sur les droits humains (FIFDH) de Genève, en Suisse."
+      ],
+      "education": [
+        {
+          "title": "Institut des beaux-arts de Souleimaniye",
+          "detail": "Spécialisation en interprétation"
+        },
+        {
+          "title": "Études supérieures de cinéma",
+          "detail": "Spécialisation en réalisation"
+        }
+      ],
+      "languages": [
+        "Kurde",
+        "Arabe",
+        "Anglais"
+      ]
+    },
+    "letterboxes": [
+      "Sur scène et en tournage — Kurdistan",
+      "Langues — kurde · arabe · anglais"
+    ],
+    "works": [
+      {
+        "key": "“Sara”",
+        "title": "“Sara”",
+        "year": "2027",
+        "role": "Réalisateur et producteur",
+        "award": "Prix K-DOCS 2026",
+        "text": "Long métrage documentaire sur une jeune Kurde qui a perdu sa jambe dans un bombardement turc et reconstruit son enfance par la peinture. Lauréat de l’EBS Commissioning Pitch Award au K-DOCS 2026 (Corée du Sud) ; sélectionné pour l’Impact Lab 2027 du FIFDH à Genève. Produit par Harde Samir et Elaheh Nobakht (Elsa Image, Suisse)."
+      },
+      {
+        "key": "“A Halla Way”",
+        "title": "“A Halla Way”",
+        "year": "2020",
+        "role": "Réalisateur",
+        "award": "10 prix internationaux",
+        "text": "Court métrage primé, salué à l’international. Un film de fin d’études en réalisation, aux techniques narratives novatrices."
+      },
+      {
+        "key": "“Lovers Die Standing”",
+        "title": "“Lovers Die Standing”",
+        "year": "Long métrage",
+        "role": "Acteur",
+        "award": "",
+        "text": "Un rôle au cinéma qui révèle toute l’étendue de son jeu dramatique. Une contribution importante à l’essor du cinéma kurde contemporain."
+      }
+    ],
+    "filmography": [
+      {
+        "key": "Sara",
+        "title": "Sara",
+        "type": "Long métrage documentaire",
+        "role": "Réalisateur et producteur",
+        "note": "Une jeune Kurde qui a perdu sa jambe dans un bombardement turc reconstruit son enfance par l’art. Produit par Harde Samir et Elaheh Nobakht (Elsa Image, Suisse). Impact Lab du FIFDH 2027, Genève.",
+        "awards": "EBS Commissioning Pitch Award · K-DOCS 2026"
+      },
+      {
+        "key": "Shalir",
+        "title": "Shalir",
+        "type": "Théâtre",
+        "role": "Premier rôle",
+        "note": "Une production saluée et l’un des rôles fondateurs de ses débuts dans le théâtre kurde.",
+        "awards": ""
+      },
+      {
+        "key": "Romeo and Juliet",
+        "title": "Roméo et Juliette",
+        "type": "Théâtre",
+        "role": "Premier rôle",
+        "note": "Un classique du répertoire, qui témoigne de l’étendue de son registre et de son attachement au canon.",
+        "awards": ""
+      },
+      {
+        "key": "Macbeth",
+        "title": "Macbeth",
+        "type": "Théâtre",
+        "role": "Interprète",
+        "note": "La tragédie de Shakespeare portée sur la scène kurde.",
+        "awards": ""
+      },
+      {
+        "key": "Lovers Die Standing",
+        "title": "Lovers Die Standing",
+        "type": "Long métrage",
+        "role": "Acteur",
+        "note": "Un rôle au cinéma qui révèle toute l’étendue de son jeu dramatique dans le cinéma kurde contemporain.",
+        "awards": ""
+      },
+      {
+        "key": "Television",
+        "title": "Télévision",
+        "type": "Série télévisée",
+        "role": "Acteur",
+        "note": "Garmian U Kwestan · Rabab · Ghorbat · Akamy Nheniakamn · Chpay Rabrdu",
+        "awards": ""
+      },
+      {
+        "key": "The Scream of Silence",
+        "title": "The Scream of Silence",
+        "type": "Court métrage",
+        "role": "Acteur",
+        "note": "Court métrage kurde réalisé par Srwsht Abarash.",
+        "awards": ""
+      },
+      {
+        "key": "Seven Short Films",
+        "title": "Sept courts métrages",
+        "type": "Court métrage",
+        "role": "Acteur",
+        "note": "Un engagement aux côtés du cinéma kurde indépendant, à travers sept courts métrages.",
+        "awards": ""
+      },
+      {
+        "key": "A HallaWay",
+        "title": "A HallaWay",
+        "type": "Réalisation",
+        "role": "Réalisateur",
+        "note": "Film de fin d’études en réalisation, aux techniques narratives novatrices.",
+        "awards": "10 prix internationaux"
+      }
+    ],
+    "pressGroups": [
+      {
+        "key": "korea",
+        "label": "Corée du Sud — K-DOCS 2026",
+        "blurb": "EBS Commissioning Pitch Award, festival K-DOCS 2026 (Goyang, du 26 au 29 août 2026)."
+      },
+      {
+        "key": "geneva",
+        "label": "Genève — FIFDH 2027",
+        "blurb": "Sélectionné pour l’Impact Lab du Festival du film et forum international sur les droits humains, Genève (du 7 au 9 mars 2027)."
+      },
+      {
+        "key": "profile",
+        "label": "Profils et fiches",
+        "blurb": "Bases de données cinématographiques officielles et pages du producteur."
+      },
+      {
+        "key": "social",
+        "label": "Sur les réseaux",
+        "blurb": "Annonces des festivals et des producteurs."
+      }
+    ],
+    "press": [
+      {
+        "url": "https://elsa-image.com/sara-wins-the-ebs-commissioning-pitch-award-at-k-docs-2026/",
+        "summary": "Sara, réalisé par Harde Samir et produit par Harde Samir et Elaheh Nobakht, reçoit l’EBS Commissioning Pitch Award au K-DOCS 2026, l’une des grandes plateformes de l’industrie documentaire en Corée du Sud."
+      },
+      {
+        "url": "https://en.kdocs.co.kr/315",
+        "summary": "Logline, synopsis et note d’intention de Sara, avec les biographies du réalisateur-producteur Harde Samir et de la productrice Elaheh Nobakht."
+      },
+      {
+        "url": "https://kdocs.co.kr/276",
+        "summary": "La page en coréen consacrée au projet Sara de Harde Samir (하르데 사미르), sur le site du K-DOCS."
+      },
+      {
+        "url": "https://en.kdocs.co.kr/QnA/?bmode=view&idx=172792993",
+        "summary": "Avis officiel citant Sara parmi les cinq projets sélectionnés pour l’EBS Commissioning Pitch 2026."
+      },
+      {
+        "url": "https://en.kdocs.co.kr/QnA/?bmode=view&idx=173620606",
+        "summary": "Annonce officielle des prix de pitch 2026, remis lors de la cérémonie des K-DOCS Awards, le 28 août 2026."
+      },
+      {
+        "url": "https://kdocs.co.kr/QnA/?bmode=view&idx=173620531",
+        "summary": "L’annonce en coréen des lauréats du K-DOCS 2026."
+      },
+      {
+        "url": "https://en.kdocs.co.kr/ebs-commissioning-2026",
+        "summary": "Le programme EBS Commissioning Pitch, dont les projets sélectionnés sont diffusés dans Docuprime, la case documentaire d’EBS."
+      },
+      {
+        "url": "https://fifdh.org/en/pro/news/impact-lab-2027-selection/",
+        "summary": "Sara figure parmi les 12 projets documentaires sélectionnés dans le monde entier pour l’Impact Lab du Festival du film et forum international sur les droits humains de Genève, avec des pitchs du 7 au 9 mars 2027."
+      },
+      {
+        "url": "https://fifdh.org/en/pro/catalogue/2027/sara/",
+        "summary": "Synopsis et générique de Sara dans le catalogue des films à impact du FIFDH : réalisation Harde Samir, production Harde Samir et Elaheh Nobakht, coproduction Saeed Sheidi Tekmedash (Elsa Image)."
+      },
+      {
+        "url": "https://fifdh.org/en/pro/impact-days-catalogue/",
+        "summary": "Le catalogue du FIFDH destiné aux ONG, aux organisations internationales et aux financeurs d’impact, qui présente Sara parmi les projets des Impact Days 2027."
+      },
+      {
+        "url": "https://cineuropa.org/en/newsdetail/496403/",
+        "summary": "« Dans Sara, Harde Samir suit une jeune Kurde qui perd sa jambe droite dans un bombardement turc dans le nord de la Syrie et tente de reconstruire son enfance tandis que sa famille demande l’asile en Europe. »"
+      },
+      {
+        "url": "https://cineuropa.org/en/cfocusnewsdetail/1692/496403/",
+        "summary": "Le même article de Cineuropa dans son focus consacré à la Suisse, qui mentionne Sara (Suisse/Irak)."
+      },
+      {
+        "url": "https://www.moderntimes.review/fifdh-impact-lab-2027/",
+        "summary": "« Sara, de Harde Samir, suit une jeune réfugiée kurde qui a perdu sa jambe droite dans un bombardement turc dans le nord de la Syrie. Elle réapprend à marcher et s’exprime à travers l’art. »"
+      },
+      {
+        "url": "https://businessdoceurope.com/fifdh-impact-lab-2027-selection-announcement/",
+        "summary": "Nick Cunningham présente les 12 projets sélectionnés pour les Impact Days 2027 de Genève, dont Sara de Harde Samir : une jeune Kurde qui a perdu sa jambe droite dans un bombardement turc réapprend à marcher et s’exprime à travers l’art. Thématiques : droits de l’enfant, handicap, migrations et réfugiés."
+      },
+      {
+        "url": "https://www.swissfilms.ch/en/person/harde-samir/d99541adeb5d4f69b3d724889a056c16",
+        "summary": "Profil officiel dans la base de données de Swiss Films."
+      },
+      {
+        "url": "https://www.swissfilms.ch/en/movie/sara/071c44edb9c8479893ac7a3af1808f65",
+        "summary": "Générique, synopsis et bande-annonce de Sara, documentaire suisse produit par Elsa Image."
+      },
+      {
+        "url": "https://elsa-image.com/title-item/sara/",
+        "summary": "La page du producteur consacrée à Sara : « Quand la mémoire s’efface, le corps se souvient — et l’art commence à parler. »"
+      },
+      {
+        "url": "https://elsa-image.com/name-item/harde-samir/",
+        "summary": "Profil du réalisateur chez Elsa Image, la société de production suisse à l’origine de Sara."
+      },
+      {
+        "url": "https://www.imdb.com/name/nm11764274/",
+        "summary": "Filmographie d’acteur, dont The Scream of Silence (2019)."
+      },
+      {
+        "url": "https://www.instagram.com/p/DcN0Ty1E9zx/",
+        "summary": "Le K-DOCS annonce les cinq projets sélectionnés pour l’EBS Commissioning Pitch 2026."
+      },
+      {
+        "url": "https://www.instagram.com/p/Dc2KB0rk-u1/",
+        "summary": "Le K-DOCS présente les projets primés en 2026."
+      },
+      {
+        "url": "https://www.instagram.com/p/DehcRN7Duiq/",
+        "summary": "Cineuropa présente l’intégralité de la sélection de l’Impact Lab 2027."
+      },
+      {
+        "url": "https://www.instagram.com/elsa.image.film/",
+        "summary": "Annonces des producteurs de Sara, dont sa sélection à l’Impact Lab 2027 du FIFDH."
+      }
+    ]
+  }
+}

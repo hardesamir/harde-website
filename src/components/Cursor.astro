@@ -1,2 +1,8 @@
+---
+import { getLocale, useT } from '../i18n/t';
+
+const t = useT(getLocale(Astro));
+---
+
 <div class="cursor-dot" aria-hidden="true"></div>
-<div class="cursor-ring" aria-hidden="true"><span class="cursor-text">VIEW</span></div>
+<div class="cursor-ring" aria-hidden="true"><span class="cursor-text">{t('cursor_view')}</span></div>

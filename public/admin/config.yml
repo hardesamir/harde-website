@@ -156,3 +156,408 @@ collections:
               - { name: lang, label: Language code (en, ko, fr…), widget: string, default: en }
               - { name: url, label: Link, widget: string }
               - { name: summary, label: Summary, widget: text }
+
+  # ---------------------------------------------------------------
+  # Translations: one file per language in src/i18n/locales/.
+  # Any empty field falls back to English on the site.
+  # Content items are matched to the English ones by their Key / URL:
+  # never change those, only the text next to them.
+  # ---------------------------------------------------------------
+  - name: translations
+    label: Translations
+    description: The site in 10 languages. Empty fields show the English text. Keys and URLs link each translation to its English original — leave them as they are.
+    files:
+      - name: en
+        label: "English — interface labels"
+        file: src/i18n/locales/en.json
+        format: json
+        fields:
+          - name: name
+            label: Name
+            widget: object
+            fields:
+              - { name: short, label: Short name, widget: string }
+              - { name: full, label: Full name, widget: string }
+          - name: ui
+            label: Interface labels
+            widget: object
+            collapsed: true
+            fields:
+              - { name: "lang_label", label: "lang.label", widget: string, required: false, hint: "English: Language" }
+              - { name: "offer_text", label: "offer.text", widget: string, required: false, hint: "English: This site is also in English" }
+              - { name: "offer_go", label: "offer.go", widget: string, required: false, hint: "English: View in English" }
+              - { name: "offer_dismiss", label: "offer.dismiss", widget: string, required: false, hint: "English: Dismiss" }
+              - { name: "nav_about", label: "nav.about", widget: string, required: false, hint: "English: About" }
+              - { name: "nav_filmography", label: "nav.filmography", widget: string, required: false, hint: "English: Filmography" }
+              - { name: "nav_works", label: "nav.works", widget: string, required: false, hint: "English: Works" }
+              - { name: "nav_press", label: "nav.press", widget: string, required: false, hint: "English: Press" }
+              - { name: "nav_gallery", label: "nav.gallery", widget: string, required: false, hint: "English: Gallery" }
+              - { name: "nav_contact", label: "nav.contact", widget: string, required: false, hint: "English: Contact" }
+              - { name: "nav_mainLabel", label: "nav.mainLabel", widget: string, required: false, hint: "English: Main navigation" }
+              - { name: "nav_mobileLabel", label: "nav.mobileLabel", widget: string, required: false, hint: "English: Mobile navigation" }
+              - { name: "nav_menuOpen", label: "nav.menuOpen", widget: string, required: false, hint: "English: Open menu" }
+              - { name: "nav_menuClose", label: "nav.menuClose", widget: string, required: false, hint: "English: Close menu" }
+              - { name: "nav_themeDark", label: "nav.themeDark", widget: string, required: false, hint: "English: Switch to dark theme" }
+              - { name: "nav_themeLight", label: "nav.themeLight", widget: string, required: false, hint: "English: Switch to light theme" }
+              - { name: "home_metaTitle", label: "home.metaTitle", widget: string, required: false, hint: "English: {full} — Actor & Director" }
+              - { name: "home_metaDescription", label: "home.metaDescription", widget: text, required: false, hint: "English: {full} is a Kurdish actor and director from Sulaymaniyah, bridging traditional theatre with contemporary cinema. Director of the documentary “Sara” (K-DOCS 2026 Award, FIFDH Geneva Impact Lab 2027) and the award-winning short “A Halla Way”." }
+              - { name: "hero_scene", label: "hero.scene", widget: string, required: false, hint: "English: Scene 01" }
+              - { name: "hero_viewGallery", label: "hero.viewGallery", widget: string, required: false, hint: "English: View Gallery" }
+              - { name: "hero_selectedWorks", label: "hero.selectedWorks", widget: string, required: false, hint: "English: Selected Works" }
+              - { name: "hero_scroll", label: "hero.scroll", widget: string, required: false, hint: "English: Scroll" }
+              - { name: "about_label", label: "about.label", widget: string, required: false, hint: "English: About" }
+              - { name: "about_title", label: "about.title", widget: string, required: false, hint: "English: A life staged between theatre and cinema." }
+              - { name: "about_born", label: "about.born", widget: string, required: false, hint: "English: b. 1989" }
+              - { name: "about_portraitAlt", label: "about.portraitAlt", widget: string, required: false, hint: "English: {name} — portrait" }
+              - { name: "letterbox_altA", label: "letterbox.altA", widget: string, required: false, hint: "English: Cinematic still of {name}" }
+              - { name: "letterbox_altB", label: "letterbox.altB", widget: string, required: false, hint: "English: Behind the scenes still" }
+              - { name: "reel_label", label: "reel.label", widget: string, required: false, hint: "English: Filmography" }
+              - { name: "reel_title", label: "reel.title", widget: string, required: false, hint: "English: The reel so far." }
+              - { name: "reel_hint", label: "reel.hint", widget: string, required: false, hint: "English: Scroll to advance ⟶" }
+              - { name: "marquee_kdocs", label: "marquee.kdocs", widget: string, required: false, hint: "English: K-DOCS 2026 Award" }
+              - { name: "marquee_fifdh", label: "marquee.fifdh", widget: string, required: false, hint: "English: FIFDH Geneva 2027" }
+              - { name: "marquee_awards", label: "marquee.awards", widget: string, required: false, hint: "English: 10 International Awards" }
+              - { name: "works_label", label: "works.label", widget: string, required: false, hint: "English: Selected Works" }
+              - { name: "works_posterAlt", label: "works.posterAlt", widget: string, required: false, hint: "English: {title} — poster" }
+              - { name: "press_label", label: "press.label", widget: string, required: false, hint: "English: Press & Festivals" }
+              - { name: "press_homeTitle", label: "press.homeTitle", widget: string, required: false, hint: "English: Sara, from Goyang to Geneva." }
+              - { name: "press_allPress", label: "press.allPress", widget: string, required: false, hint: "English: All press" }
+              - { name: "press_posterCaption", label: "press.posterCaption", widget: string, required: false, hint: "English: Sara — selected for FIFDH Geneva Impact Days 2027" }
+              - { name: "press_posterAlt", label: "press.posterAlt", widget: text, required: false, hint: "English: Sara poster — selected for FIFDH Geneva Impact Days, one of 12 projects, Geneva 7–9 March 2027. Directed by {name}." }
+              - { name: "gallery_label", label: "gallery.label", widget: string, required: false, hint: "English: Gallery" }
+              - { name: "gallery_teaserTitle", label: "gallery.teaserTitle", widget: string, required: false, hint: "English: Stills & moments." }
+              - { name: "gallery_allPhotos", label: "gallery.allPhotos", widget: string, required: false, hint: "English: All {count} photos" }
+              - { name: "gallery_caption", label: "gallery.caption", widget: string, required: false, hint: "English: {name} — on stage & on set" }
+              - { name: "gallery_archiveCaption", label: "gallery.archiveCaption", widget: string, required: false, hint: "English: {name} — stills archive" }
+              - { name: "gallery_photoAlt", label: "gallery.photoAlt", widget: string, required: false, hint: "English: Photography still of {name}" }
+              - { name: "contact_label", label: "contact.label", widget: string, required: false, hint: "English: Contact" }
+              - { name: "contact_title", label: "contact.title", widget: string, required: false, hint: "English: End credits, or a new beginning." }
+              - { name: "contact_lede", label: "contact.lede", widget: string, required: false, hint: "English: For casting, collaborations and professional inquiries." }
+              - { name: "contact_email", label: "contact.email", widget: string, required: false, hint: "English: Email" }
+              - { name: "contact_phone", label: "contact.phone", widget: string, required: false, hint: "English: Phone" }
+              - { name: "contact_basedIn", label: "contact.basedIn", widget: string, required: false, hint: "English: Based in" }
+              - { name: "contact_languages", label: "contact.languages", widget: string, required: false, hint: "English: Languages" }
+              - { name: "contact_formSlate", label: "contact.formSlate", widget: string, required: false, hint: "English: Scene 06 / Take 01 — Your Message" }
+              - { name: "contact_name", label: "contact.name", widget: string, required: false, hint: "English: Name" }
+              - { name: "contact_subject", label: "contact.subject", widget: string, required: false, hint: "English: Project / Subject" }
+              - { name: "contact_message", label: "contact.message", widget: string, required: false, hint: "English: Message" }
+              - { name: "contact_send", label: "contact.send", widget: string, required: false, hint: "English: Send Message" }
+              - { name: "footer_email", label: "footer.email", widget: string, required: false, hint: "English: Email" }
+              - { name: "footer_copyright", label: "footer.copyright", widget: string, required: false, hint: "English: © {NAME} 2027" }
+              - { name: "preloader_sub", label: "preloader.sub", widget: string, required: false, hint: "English: A Portfolio Feature" }
+              - { name: "sound_label", label: "sound.label", widget: string, required: false, hint: "English: Sound" }
+              - { name: "sound_on", label: "sound.on", widget: string, required: false, hint: "English: Turn sound on" }
+              - { name: "sound_off", label: "sound.off", widget: string, required: false, hint: "English: Turn sound off" }
+              - { name: "cursor_view", label: "cursor.view", widget: string, required: false, hint: "English: View" }
+              - { name: "lightbox_close", label: "lightbox.close", widget: string, required: false, hint: "English: Close" }
+              - { name: "lightbox_closeAria", label: "lightbox.closeAria", widget: string, required: false, hint: "English: Close viewer" }
+              - { name: "lightbox_prev", label: "lightbox.prev", widget: string, required: false, hint: "English: Prev" }
+              - { name: "lightbox_next", label: "lightbox.next", widget: string, required: false, hint: "English: Next" }
+              - { name: "lightbox_prevAria", label: "lightbox.prevAria", widget: string, required: false, hint: "English: Previous" }
+              - { name: "lightbox_nextAria", label: "lightbox.nextAria", widget: string, required: false, hint: "English: Next" }
+              - { name: "lightbox_frame", label: "lightbox.frame", widget: string, required: false, hint: "English: Frame" }
+              - { name: "lightbox_openAria", label: "lightbox.openAria", widget: string, required: false, hint: "English: Open “{caption}” in the viewer" }
+              - { name: "lightbox_playAria", label: "lightbox.playAria", widget: string, required: false, hint: "English: Play “{caption}” in the viewer" }
+              - { name: "lightbox_group_works", label: "lightbox.group.works", widget: string, required: false, hint: "English: Selected Works" }
+              - { name: "lightbox_group_stills", label: "lightbox.group.stills", widget: string, required: false, hint: "English: Stills" }
+              - { name: "lightbox_group_gallery", label: "lightbox.group.gallery", widget: string, required: false, hint: "English: Stills Archive" }
+              - { name: "lightbox_group_sara", label: "lightbox.group.sara", widget: string, required: false, hint: "English: Sara — Posters & Trailer" }
+              - { name: "lightbox_group_portrait", label: "lightbox.group.portrait", widget: string, required: false, hint: "English: Portrait" }
+              - { name: "lightbox_group_press", label: "lightbox.group.press", widget: string, required: false, hint: "English: Press & Festivals" }
+              - { name: "pressPage_metaTitle", label: "pressPage.metaTitle", widget: string, required: false, hint: "English: Press & Festivals — {full}" }
+              - { name: "pressPage_metaDescription", label: "pressPage.metaDescription", widget: text, required: false, hint: "English: Press coverage of Kurdish director {name} and his documentary “Sara”: EBS Commissioning Pitch Award at K-DOCS 2026 (South Korea) and FIFDH Impact Lab 2027 selection (Geneva, Switzerland)." }
+              - { name: "pressPage_slate", label: "pressPage.slate", widget: string, required: false, hint: "English: Scene 05 / Press & Festivals" }
+              - { name: "pressPage_title", label: "pressPage.title", widget: string, required: false, hint: "English: PRESS" }
+              - { name: "pressPage_lede", label: "pressPage.lede", widget: text, required: false, hint: "English: Awards, festival selections and coverage of {name}’s work — from Goyang, South Korea, to Geneva, Switzerland." }
+              - { name: "pressPage_kicker", label: "pressPage.kicker", widget: string, required: false, hint: "English: Feature documentary · 2027 · Directed & produced by {name}" }
+              - { name: "pressPage_filmTitle", label: "pressPage.filmTitle", widget: string, required: false, hint: "English: Sara" }
+              - { name: "pressPage_tagline", label: "pressPage.tagline", widget: string, required: false, hint: "English: “When memory fades, the body remembers — and art begins to speak.”" }
+              - { name: "pressPage_synopsis", label: "pressPage.synopsis", widget: text, required: false, hint: "English: Seven-year-old Sara Yusif loses her right leg and her brother in a Turkish bombardment of Qamishli, Syria. Forced to flee with her Kurdish family to Iraq, she endures surgeries, learns to walk with a prosthetic limb, returns to school, and begins painting to express memories she cannot put into words. Her art gradually becomes a voice for other children affected by war, while her family seeks asylum in Europe." }
+              - { name: "pressPage_honourKdocs", label: "pressPage.honourKdocs", widget: string, required: false, hint: "English: EBS Commissioning Pitch Award — K-DOCS 2026, South Korea" }
+              - { name: "pressPage_honourFifdh", label: "pressPage.honourFifdh", widget: string, required: false, hint: "English: Official selection — FIFDH Impact Lab 2027, Geneva" }
+              - { name: "credit_director", label: "credit.director", widget: string, required: false, hint: "English: Director" }
+              - { name: "credit_producers", label: "credit.producers", widget: string, required: false, hint: "English: Producers" }
+              - { name: "credit_coproducer", label: "credit.coproducer", widget: string, required: false, hint: "English: Co-producer" }
+              - { name: "credit_production", label: "credit.production", widget: string, required: false, hint: "English: Production" }
+              - { name: "credit_cinematography", label: "credit.cinematography", widget: string, required: false, hint: "English: Cinematography" }
+              - { name: "credit_editing", label: "credit.editing", widget: string, required: false, hint: "English: Editing" }
+              - { name: "credit_sound", label: "credit.sound", widget: string, required: false, hint: "English: Sound" }
+              - { name: "credit_music", label: "credit.music", widget: string, required: false, hint: "English: Music" }
+              - { name: "credit_language", label: "credit.language", widget: string, required: false, hint: "English: Language" }
+              - { name: "credit_productionValue", label: "credit.productionValue", widget: string, required: false, hint: "English: Elsa Image (Switzerland) · Eli Image (Iran)" }
+              - { name: "credit_languageValue", label: "credit.languageValue", widget: string, required: false, hint: "English: Kurdish, Arabic (English subtitles)" }
+              - { name: "pressPage_posters", label: "pressPage.posters", widget: string, required: false, hint: "English: Posters" }
+              - { name: "poster_main", label: "poster.main", widget: string, required: false, hint: "English: Official poster" }
+              - { name: "poster_wall", label: "poster.wall", widget: string, required: false, hint: "English: Official poster — wall" }
+              - { name: "poster_fifdh", label: "poster.fifdh", widget: string, required: false, hint: "English: FIFDH Geneva Impact Days 2027" }
+              - { name: "poster_mainAlt", label: "poster.mainAlt", widget: text, required: false, hint: "English: Sara official poster — Sara sits on cracked asphalt, painting a leg in chalk, the title SARA written above her. Director {name}; producers Elaheh Nobakht and {name}." }
+              - { name: "poster_wallAlt", label: "poster.wallAlt", widget: text, required: false, hint: "English: Sara official poster — Sara stands before a bombed wall covered in her drawings, holding a brush and her prosthetic leg. Director {name}; producers Elaheh Nobakht and {name}." }
+              - { name: "pressPage_trailer", label: "pressPage.trailer", widget: string, required: false, hint: "English: Sara — official trailer" }
+              - { name: "pressPage_playTrailer", label: "pressPage.playTrailer", widget: string, required: false, hint: "English: Play trailer" }
+              - { name: "pressPage_trailerStillAlt", label: "pressPage.trailerStillAlt", widget: string, required: false, hint: "English: Sara in the edit — a frame of Sara Yusif on the editing monitor" }
+              - { name: "galleryPage_metaTitle", label: "galleryPage.metaTitle", widget: string, required: false, hint: "English: Gallery — {full}" }
+              - { name: "galleryPage_metaDescription", label: "galleryPage.metaDescription", widget: text, required: false, hint: "English: Photography stills and behind-the-scenes moments from the stage and screen work of Kurdish actor and director {full}." }
+              - { name: "galleryPage_slate", label: "galleryPage.slate", widget: string, required: false, hint: "English: Scene 05 / Stills Archive" }
+              - { name: "galleryPage_title", label: "galleryPage.title", widget: string, required: false, hint: "English: GALLERY" }
+              - { name: "galleryPage_lede", label: "galleryPage.lede", widget: string, required: false, hint: "English: Stills and moments — on stage, on set, and in between takes." }
+      - name: ckb
+        label: "Kurdish Sorani — کوردی (سۆرانی)"
+        file: src/i18n/locales/ckb.json
+        format: json
+        fields:
+          - &name_field
+            name: name
+            label: Name, as written in this language
+            widget: object
+            fields:
+              - { name: short, label: Short name, widget: string }
+              - { name: full, label: Full name, widget: string }
+          - &ui_field
+            name: ui
+            label: Interface labels
+            widget: object
+            collapsed: true
+            fields:
+              - { name: "lang_label", label: "lang.label", widget: string, required: false, hint: "English: Language" }
+              - { name: "offer_text", label: "offer.text", widget: string, required: false, hint: "English: This site is also in English" }
+              - { name: "offer_go", label: "offer.go", widget: string, required: false, hint: "English: View in English" }
+              - { name: "offer_dismiss", label: "offer.dismiss", widget: string, required: false, hint: "English: Dismiss" }
+              - { name: "nav_about", label: "nav.about", widget: string, required: false, hint: "English: About" }
+              - { name: "nav_filmography", label: "nav.filmography", widget: string, required: false, hint: "English: Filmography" }
+              - { name: "nav_works", label: "nav.works", widget: string, required: false, hint: "English: Works" }
+              - { name: "nav_press", label: "nav.press", widget: string, required: false, hint: "English: Press" }
+              - { name: "nav_gallery", label: "nav.gallery", widget: string, required: false, hint: "English: Gallery" }
+              - { name: "nav_contact", label: "nav.contact", widget: string, required: false, hint: "English: Contact" }
+              - { name: "nav_mainLabel", label: "nav.mainLabel", widget: string, required: false, hint: "English: Main navigation" }
+              - { name: "nav_mobileLabel", label: "nav.mobileLabel", widget: string, required: false, hint: "English: Mobile navigation" }
+              - { name: "nav_menuOpen", label: "nav.menuOpen", widget: string, required: false, hint: "English: Open menu" }
+              - { name: "nav_menuClose", label: "nav.menuClose", widget: string, required: false, hint: "English: Close menu" }
+              - { name: "nav_themeDark", label: "nav.themeDark", widget: string, required: false, hint: "English: Switch to dark theme" }
+              - { name: "nav_themeLight", label: "nav.themeLight", widget: string, required: false, hint: "English: Switch to light theme" }
+              - { name: "home_metaTitle", label: "home.metaTitle", widget: string, required: false, hint: "English: {full} — Actor & Director" }
+              - { name: "home_metaDescription", label: "home.metaDescription", widget: text, required: false, hint: "English: {full} is a Kurdish actor and director from Sulaymaniyah, bridging traditional theatre with contemporary cinema. Director of the documentary “Sara” (K-DOCS 2026 Award, FIFDH Geneva Impact Lab 2027) and the award-winning short “A Halla Way”." }
+              - { name: "hero_scene", label: "hero.scene", widget: string, required: false, hint: "English: Scene 01" }
+              - { name: "hero_viewGallery", label: "hero.viewGallery", widget: string, required: false, hint: "English: View Gallery" }
+              - { name: "hero_selectedWorks", label: "hero.selectedWorks", widget: string, required: false, hint: "English: Selected Works" }
+              - { name: "hero_scroll", label: "hero.scroll", widget: string, required: false, hint: "English: Scroll" }
+              - { name: "about_label", label: "about.label", widget: string, required: false, hint: "English: About" }
+              - { name: "about_title", label: "about.title", widget: string, required: false, hint: "English: A life staged between theatre and cinema." }
+              - { name: "about_born", label: "about.born", widget: string, required: false, hint: "English: b. 1989" }
+              - { name: "about_portraitAlt", label: "about.portraitAlt", widget: string, required: false, hint: "English: {name} — portrait" }
+              - { name: "letterbox_altA", label: "letterbox.altA", widget: string, required: false, hint: "English: Cinematic still of {name}" }
+              - { name: "letterbox_altB", label: "letterbox.altB", widget: string, required: false, hint: "English: Behind the scenes still" }
+              - { name: "reel_label", label: "reel.label", widget: string, required: false, hint: "English: Filmography" }
+              - { name: "reel_title", label: "reel.title", widget: string, required: false, hint: "English: The reel so far." }
+              - { name: "reel_hint", label: "reel.hint", widget: string, required: false, hint: "English: Scroll to advance ⟶" }
+              - { name: "marquee_kdocs", label: "marquee.kdocs", widget: string, required: false, hint: "English: K-DOCS 2026 Award" }
+              - { name: "marquee_fifdh", label: "marquee.fifdh", widget: string, required: false, hint: "English: FIFDH Geneva 2027" }
+              - { name: "marquee_awards", label: "marquee.awards", widget: string, required: false, hint: "English: 10 International Awards" }
+              - { name: "works_label", label: "works.label", widget: string, required: false, hint: "English: Selected Works" }
+              - { name: "works_posterAlt", label: "works.posterAlt", widget: string, required: false, hint: "English: {title} — poster" }
+              - { name: "press_label", label: "press.label", widget: string, required: false, hint: "English: Press & Festivals" }
+              - { name: "press_homeTitle", label: "press.homeTitle", widget: string, required: false, hint: "English: Sara, from Goyang to Geneva." }
+              - { name: "press_allPress", label: "press.allPress", widget: string, required: false, hint: "English: All press" }
+              - { name: "press_posterCaption", label: "press.posterCaption", widget: string, required: false, hint: "English: Sara — selected for FIFDH Geneva Impact Days 2027" }
+              - { name: "press_posterAlt", label: "press.posterAlt", widget: text, required: false, hint: "English: Sara poster — selected for FIFDH Geneva Impact Days, one of 12 projects, Geneva 7–9 March 2027. Directed by {name}." }
+              - { name: "gallery_label", label: "gallery.label", widget: string, required: false, hint: "English: Gallery" }
+              - { name: "gallery_teaserTitle", label: "gallery.teaserTitle", widget: string, required: false, hint: "English: Stills & moments." }
+              - { name: "gallery_allPhotos", label: "gallery.allPhotos", widget: string, required: false, hint: "English: All {count} photos" }
+              - { name: "gallery_caption", label: "gallery.caption", widget: string, required: false, hint: "English: {name} — on stage & on set" }
+              - { name: "gallery_archiveCaption", label: "gallery.archiveCaption", widget: string, required: false, hint: "English: {name} — stills archive" }
+              - { name: "gallery_photoAlt", label: "gallery.photoAlt", widget: string, required: false, hint: "English: Photography still of {name}" }
+              - { name: "contact_label", label: "contact.label", widget: string, required: false, hint: "English: Contact" }
+              - { name: "contact_title", label: "contact.title", widget: string, required: false, hint: "English: End credits, or a new beginning." }
+              - { name: "contact_lede", label: "contact.lede", widget: string, required: false, hint: "English: For casting, collaborations and professional inquiries." }
+              - { name: "contact_email", label: "contact.email", widget: string, required: false, hint: "English: Email" }
+              - { name: "contact_phone", label: "contact.phone", widget: string, required: false, hint: "English: Phone" }
+              - { name: "contact_basedIn", label: "contact.basedIn", widget: string, required: false, hint: "English: Based in" }
+              - { name: "contact_languages", label: "contact.languages", widget: string, required: false, hint: "English: Languages" }
+              - { name: "contact_formSlate", label: "contact.formSlate", widget: string, required: false, hint: "English: Scene 06 / Take 01 — Your Message" }
+              - { name: "contact_name", label: "contact.name", widget: string, required: false, hint: "English: Name" }
+              - { name: "contact_subject", label: "contact.subject", widget: string, required: false, hint: "English: Project / Subject" }
+              - { name: "contact_message", label: "contact.message", widget: string, required: false, hint: "English: Message" }
+              - { name: "contact_send", label: "contact.send", widget: string, required: false, hint: "English: Send Message" }
+              - { name: "footer_email", label: "footer.email", widget: string, required: false, hint: "English: Email" }
+              - { name: "footer_copyright", label: "footer.copyright", widget: string, required: false, hint: "English: © {NAME} 2027" }
+              - { name: "preloader_sub", label: "preloader.sub", widget: string, required: false, hint: "English: A Portfolio Feature" }
+              - { name: "sound_label", label: "sound.label", widget: string, required: false, hint: "English: Sound" }
+              - { name: "sound_on", label: "sound.on", widget: string, required: false, hint: "English: Turn sound on" }
+              - { name: "sound_off", label: "sound.off", widget: string, required: false, hint: "English: Turn sound off" }
+              - { name: "cursor_view", label: "cursor.view", widget: string, required: false, hint: "English: View" }
+              - { name: "lightbox_close", label: "lightbox.close", widget: string, required: false, hint: "English: Close" }
+              - { name: "lightbox_closeAria", label: "lightbox.closeAria", widget: string, required: false, hint: "English: Close viewer" }
+              - { name: "lightbox_prev", label: "lightbox.prev", widget: string, required: false, hint: "English: Prev" }
+              - { name: "lightbox_next", label: "lightbox.next", widget: string, required: false, hint: "English: Next" }
+              - { name: "lightbox_prevAria", label: "lightbox.prevAria", widget: string, required: false, hint: "English: Previous" }
+              - { name: "lightbox_nextAria", label: "lightbox.nextAria", widget: string, required: false, hint: "English: Next" }
+              - { name: "lightbox_frame", label: "lightbox.frame", widget: string, required: false, hint: "English: Frame" }
+              - { name: "lightbox_openAria", label: "lightbox.openAria", widget: string, required: false, hint: "English: Open “{caption}” in the viewer" }
+              - { name: "lightbox_playAria", label: "lightbox.playAria", widget: string, required: false, hint: "English: Play “{caption}” in the viewer" }
+              - { name: "lightbox_group_works", label: "lightbox.group.works", widget: string, required: false, hint: "English: Selected Works" }
+              - { name: "lightbox_group_stills", label: "lightbox.group.stills", widget: string, required: false, hint: "English: Stills" }
+              - { name: "lightbox_group_gallery", label: "lightbox.group.gallery", widget: string, required: false, hint: "English: Stills Archive" }
+              - { name: "lightbox_group_sara", label: "lightbox.group.sara", widget: string, required: false, hint: "English: Sara — Posters & Trailer" }
+              - { name: "lightbox_group_portrait", label: "lightbox.group.portrait", widget: string, required: false, hint: "English: Portrait" }
+              - { name: "lightbox_group_press", label: "lightbox.group.press", widget: string, required: false, hint: "English: Press & Festivals" }
+              - { name: "pressPage_metaTitle", label: "pressPage.metaTitle", widget: string, required: false, hint: "English: Press & Festivals — {full}" }
+              - { name: "pressPage_metaDescription", label: "pressPage.metaDescription", widget: text, required: false, hint: "English: Press coverage of Kurdish director {name} and his documentary “Sara”: EBS Commissioning Pitch Award at K-DOCS 2026 (South Korea) and FIFDH Impact Lab 2027 selection (Geneva, Switzerland)." }
+              - { name: "pressPage_slate", label: "pressPage.slate", widget: string, required: false, hint: "English: Scene 05 / Press & Festivals" }
+              - { name: "pressPage_title", label: "pressPage.title", widget: string, required: false, hint: "English: PRESS" }
+              - { name: "pressPage_lede", label: "pressPage.lede", widget: text, required: false, hint: "English: Awards, festival selections and coverage of {name}’s work — from Goyang, South Korea, to Geneva, Switzerland." }
+              - { name: "pressPage_kicker", label: "pressPage.kicker", widget: string, required: false, hint: "English: Feature documentary · 2027 · Directed & produced by {name}" }
+              - { name: "pressPage_filmTitle", label: "pressPage.filmTitle", widget: string, required: false, hint: "English: Sara" }
+              - { name: "pressPage_tagline", label: "pressPage.tagline", widget: string, required: false, hint: "English: “When memory fades, the body remembers — and art begins to speak.”" }
+              - { name: "pressPage_synopsis", label: "pressPage.synopsis", widget: text, required: false, hint: "English: Seven-year-old Sara Yusif loses her right leg and her brother in a Turkish bombardment of Qamishli, Syria. Forced to flee with her Kurdish family to Iraq, she endures surgeries, learns to walk with a prosthetic limb, returns to school, and begins painting to express memories she cannot put into words. Her art gradually becomes a voice for other children affected by war, while her family seeks asylum in Europe." }
+              - { name: "pressPage_honourKdocs", label: "pressPage.honourKdocs", widget: string, required: false, hint: "English: EBS Commissioning Pitch Award — K-DOCS 2026, South Korea" }
+              - { name: "pressPage_honourFifdh", label: "pressPage.honourFifdh", widget: string, required: false, hint: "English: Official selection — FIFDH Impact Lab 2027, Geneva" }
+              - { name: "credit_director", label: "credit.director", widget: string, required: false, hint: "English: Director" }
+              - { name: "credit_producers", label: "credit.producers", widget: string, required: false, hint: "English: Producers" }
+              - { name: "credit_coproducer", label: "credit.coproducer", widget: string, required: false, hint: "English: Co-producer" }
+              - { name: "credit_production", label: "credit.production", widget: string, required: false, hint: "English: Production" }
+              - { name: "credit_cinematography", label: "credit.cinematography", widget: string, required: false, hint: "English: Cinematography" }
+              - { name: "credit_editing", label: "credit.editing", widget: string, required: false, hint: "English: Editing" }
+              - { name: "credit_sound", label: "credit.sound", widget: string, required: false, hint: "English: Sound" }
+              - { name: "credit_music", label: "credit.music", widget: string, required: false, hint: "English: Music" }
+              - { name: "credit_language", label: "credit.language", widget: string, required: false, hint: "English: Language" }
+              - { name: "credit_productionValue", label: "credit.productionValue", widget: string, required: false, hint: "English: Elsa Image (Switzerland) · Eli Image (Iran)" }
+              - { name: "credit_languageValue", label: "credit.languageValue", widget: string, required: false, hint: "English: Kurdish, Arabic (English subtitles)" }
+              - { name: "pressPage_posters", label: "pressPage.posters", widget: string, required: false, hint: "English: Posters" }
+              - { name: "poster_main", label: "poster.main", widget: string, required: false, hint: "English: Official poster" }
+              - { name: "poster_wall", label: "poster.wall", widget: string, required: false, hint: "English: Official poster — wall" }
+              - { name: "poster_fifdh", label: "poster.fifdh", widget: string, required: false, hint: "English: FIFDH Geneva Impact Days 2027" }
+              - { name: "poster_mainAlt", label: "poster.mainAlt", widget: text, required: false, hint: "English: Sara official poster — Sara sits on cracked asphalt, painting a leg in chalk, the title SARA written above her. Director {name}; producers Elaheh Nobakht and {name}." }
+              - { name: "poster_wallAlt", label: "poster.wallAlt", widget: text, required: false, hint: "English: Sara official poster — Sara stands before a bombed wall covered in her drawings, holding a brush and her prosthetic leg. Director {name}; producers Elaheh Nobakht and {name}." }
+              - { name: "pressPage_trailer", label: "pressPage.trailer", widget: string, required: false, hint: "English: Sara — official trailer" }
+              - { name: "pressPage_playTrailer", label: "pressPage.playTrailer", widget: string, required: false, hint: "English: Play trailer" }
+              - { name: "pressPage_trailerStillAlt", label: "pressPage.trailerStillAlt", widget: string, required: false, hint: "English: Sara in the edit — a frame of Sara Yusif on the editing monitor" }
+              - { name: "galleryPage_metaTitle", label: "galleryPage.metaTitle", widget: string, required: false, hint: "English: Gallery — {full}" }
+              - { name: "galleryPage_metaDescription", label: "galleryPage.metaDescription", widget: text, required: false, hint: "English: Photography stills and behind-the-scenes moments from the stage and screen work of Kurdish actor and director {full}." }
+              - { name: "galleryPage_slate", label: "galleryPage.slate", widget: string, required: false, hint: "English: Scene 05 / Stills Archive" }
+              - { name: "galleryPage_title", label: "galleryPage.title", widget: string, required: false, hint: "English: GALLERY" }
+              - { name: "galleryPage_lede", label: "galleryPage.lede", widget: string, required: false, hint: "English: Stills and moments — on stage, on set, and in between takes." }
+          - &content_field
+            name: content
+            label: Content translations
+            widget: object
+            collapsed: true
+            fields:
+              - name: profile
+                label: Profile
+                widget: object
+                fields:
+                  - { name: tagline, label: Tagline, widget: string, required: false }
+                  - { name: heroDescription, label: Hero description, widget: text, required: false }
+                  - { name: roles, label: Roles, widget: list, required: false }
+                  - { name: location, label: Location, widget: string, required: false }
+                  - { name: birthPlace, label: Birthplace, widget: string, required: false }
+                  - { name: bio, label: Biography paragraphs (same order as English), widget: list, required: false, field: { name: paragraph, label: Paragraph, widget: text } }
+                  - name: education
+                    label: Education (same order as English)
+                    widget: list
+                    required: false
+                    fields:
+                      - { name: title, label: Title, widget: string, required: false }
+                      - { name: detail, label: Detail, widget: string, required: false }
+                  - { name: languages, label: Languages spoken, widget: list, required: false }
+              - { name: letterboxes, label: Photo band captions (same order as English), widget: list, required: false, field: { name: caption, label: Caption, widget: string } }
+              - name: works
+                label: Selected Works
+                widget: list
+                required: false
+                fields:
+                  - { name: key, label: Key (English title — do not change), widget: string }
+                  - { name: title, label: Title, widget: string, required: false }
+                  - { name: year, label: Year / label, widget: string, required: false }
+                  - { name: role, label: Role, widget: string, required: false }
+                  - { name: award, label: Award badge, widget: string, required: false }
+                  - { name: text, label: Description, widget: text, required: false }
+              - name: filmography
+                label: Filmography
+                widget: list
+                required: false
+                fields:
+                  - { name: key, label: Key (English title — do not change), widget: string }
+                  - { name: title, label: Title, widget: string, required: false }
+                  - { name: type, label: Type, widget: string, required: false }
+                  - { name: role, label: Role, widget: string, required: false }
+                  - { name: note, label: Description, widget: text, required: false }
+                  - { name: awards, label: Awards, widget: string, required: false }
+              - name: pressGroups
+                label: Press sections
+                widget: list
+                required: false
+                fields:
+                  - { name: key, label: Key (do not change), widget: string }
+                  - { name: label, label: Title, widget: string, required: false }
+                  - { name: blurb, label: Description, widget: text, required: false }
+              - name: press
+                label: Press summaries (headlines stay in their original language)
+                widget: list
+                required: false
+                fields:
+                  - { name: url, label: Article link (do not change), widget: string }
+                  - { name: summary, label: Summary, widget: text, required: false }
+      - name: kmr
+        label: "Kurdish Kurmanji — Kurdî (Kurmancî)"
+        file: src/i18n/locales/kmr.json
+        format: json
+        fields:
+          - *name_field
+          - *ui_field
+          - *content_field
+      - name: ar
+        label: "Arabic — العربية"
+        file: src/i18n/locales/ar.json
+        format: json
+        fields:
+          - *name_field
+          - *ui_field
+          - *content_field
+      - name: fa
+        label: "Persian — فارسی"
+        file: src/i18n/locales/fa.json
+        format: json
+        fields:
+          - *name_field
+          - *ui_field
+          - *content_field
+      - name: fr
+        label: "French — Français"
+        file: src/i18n/locales/fr.json
+        format: json
+        fields:
+          - *name_field
+          - *ui_field
+          - *content_field
+      - name: es
+        label: "Spanish — Español"
+        file: src/i18n/locales/es.json
+        format: json
+        fields:
+          - *name_field
+          - *ui_field
+          - *content_field
+      - name: de
+        label: "German — Deutsch"
+        file: src/i18n/locales/de.json
+        format: json
+        fields:
+          - *name_field
+          - *ui_field
+          - *content_field
+      - name: it
+        label: "Italian — Italiano"
+        file: src/i18n/locales/it.json
+        format: json
+        fields:
+          - *name_field
+          - *ui_field
+          - *content_field
+      - name: ko
+        label: "Korean — 한국어"
+        file: src/i18n/locales/ko.json
+        format: json
+        fields:
+          - *name_field
+          - *ui_field
+          - *content_field

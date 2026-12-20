@@ -1,15 +1,17 @@
 ---
 import SectionLabel from '../SectionLabel.astro';
-import filmographyData from '../../data/filmography.json';
+import { getLocale, useT, content } from '../../i18n/t';
 
-const filmography = filmographyData.items;
+const locale = getLocale(Astro);
+const t = useT(locale);
+const { filmography } = content(locale);
 ---
 
 <section class="section theme-ink film-reel" id="filmography" data-reel>
   <div class="container">
-    <SectionLabel num="03" label="Filmography" />
-    <h2 class="display-lg reel-title" data-split>The reel so far.</h2>
-    <p class="mono-label reel-hint" aria-hidden="true">Scroll to advance ⟶</p>
+    <SectionLabel num="03" label={t('reel_label')} />
+    <h2 class="display-lg reel-title" data-split>{t('reel_title')}</h2>
+    <p class="mono-label reel-hint" aria-hidden="true">{t('reel_hint')}</p>
   </div>
 
   <div class="reel-viewport" data-reel-viewport>
@@ -186,5 +188,9 @@ const filmography = filmographyData.items;
     background: var(--crimson);
     transform: scaleX(0);
     transform-origin: left;
+  }
+
+  :global([dir='rtl']) .reel-progress-bar {
+    transform-origin: right;
   }
 </style>

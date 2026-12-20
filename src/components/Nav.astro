@@ -1,29 +1,43 @@
 ---
-import profile from '../data/profile.json';
+import LangSwitcher from './LangSwitcher.astro';
+import { getLocale, useT, names } from '../i18n/t';
+import { localePath } from '../i18n/locales';
+
+const locale = getLocale(Astro);
+const t = useT(locale);
+const shortName = names(locale).short;
 
 const links = [
-  { href: '/#about', label: 'About' },
-  { href: '/#filmography', label: 'Filmography' },
-  { href: '/#works', label: 'Works' },
-  { href: '/press/', label: 'Press' },
-  { href: '/gallery/', label: 'Gallery' },
-  { href: '/#contact', label: 'Contact' },
+  { href: localePath(locale, '/#about'), label: t('nav_about') },
+  { href: localePath(locale, '/#filmography'), label: t('nav_filmography') },
+  { href: localePath(locale, '/#works'), label: t('nav_works') },
+  { href: localePath(locale, '/press/'), label: t('nav_press') },
+  { href: localePath(locale, '/gallery/'), label: t('nav_gallery') },
+  { href: localePath(locale, '/#contact'), label: t('nav_contact') },
 ];
 ---
 
-<header class="site-nav" data-nav>
+<header
+  class="site-nav"
+  data-nav
+  data-label-menu-open={t('nav_menuOpen')}
+  data-label-menu-close={t('nav_menuClose')}
+  data-label-theme-dark={t('nav_themeDark')}
+  data-label-theme-light={t('nav_themeLight')}
+>
   <div class="container nav-inner">
-    <a href="/" class="wordmark" transition:name="wordmark">
-      {profile.shortName}
+    <a href={localePath(locale, '/')} class="wordmark" transition:name="wordmark">
+      {shortName}
       <span class="wordmark-dot">.</span>
     </a>
 
-    <nav class="nav-links" aria-label="Main navigation">
+    <nav class="nav-links" aria-label={t('nav_mainLabel')}>
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
     </nav>
 
     <div class="nav-actions">
-      <button class="theme-toggle" aria-label="Switch to dark theme" data-theme-toggle>
+      <LangSwitcher />
+      <button class="theme-toggle" aria-label={t('nav_themeDark')} data-theme-toggle>
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
         </svg>
@@ -33,7 +47,7 @@ const links = [
         </svg>
       </button>
 
-      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" data-nav-toggle>
+      <button class="nav-toggle" aria-label={t('nav_menuOpen')} aria-expanded="false" data-nav-toggle>
         <span></span>
         <span></span>
       </button>
@@ -41,7 +55,7 @@ const links = [
   </div>
 
   <div class="nav-overlay" data-nav-overlay>
-    <nav aria-label="Mobile navigation">
+    <nav aria-label={t('nav_mobileLabel')}>
       {links.map((l, i) => (
         <a href={l.href} style={`--i: ${i}`}>
           <span class="mono-label overlay-num">0{i + 1}</span>
@@ -56,8 +70,7 @@ const links = [
   .site-nav {
     position: fixed;
     top: 0;
-    left: 0;
-    right: 0;
+    inset-inline: 0;
     z-index: 9000;
     padding-block: 1.1rem;
     transition: background-color 0.4s var(--ease-out), backdrop-filter 0.4s var(--ease-out);
@@ -135,10 +148,11 @@ const links = [
 
   .nav-links {
     display: flex;
-    gap: 2.25rem;
+    gap: clamp(1.1rem, 2.2vw, 2.25rem);
   }
 
   .nav-links a {
+    white-space: nowrap;
     font-family: var(--font-mono);
     font-size: 0.72rem;
     letter-spacing: 0.18em;
@@ -149,7 +163,7 @@ const links = [
   .nav-links a::after {
     content: '';
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     bottom: -5px;
     width: 100%;
     height: 1px;
@@ -184,7 +198,7 @@ const links = [
     display: none;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 1024px) {
     .nav-links {
       display: none;
     }
@@ -280,7 +294,7 @@ const links = [
     toggle.addEventListener('click', () => {
       const open = nav.classList.toggle('menu-open');
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.setAttribute('aria-label', (open ? nav.dataset.labelMenuClose : nav.dataset.labelMenuOpen) || '');
     });
 
     nav.querySelectorAll('.nav-overlay a').forEach((a) =>
@@ -295,7 +309,7 @@ const links = [
       (themeBtn as HTMLElement).dataset.bound = '1';
       const syncLabel = () => {
         const dark = document.documentElement.dataset.theme === 'dark';
-        themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+        themeBtn.setAttribute('aria-label', (dark ? nav.dataset.labelThemeLight : nav.dataset.labelThemeDark) || '');
       };
       syncLabel();
       themeBtn.addEventListener('click', () => {

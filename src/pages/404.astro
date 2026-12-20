@@ -1,5 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import { alternates } from '../i18n/locales';
+
+// one 404 for every language: offer each language's opening scene
+const homes = alternates('/');
 ---
 
 <Base
@@ -12,6 +16,11 @@ import Base from '../layouts/Base.astro';
       <h1 class="display-xl">SCENE<br />MISSING</h1>
       <p class="lede">This reel doesn't exist — the page you're looking for was left on the cutting-room floor.</p>
       <a href="/" class="btn">Back to opening scene <span class="arrow">→</span></a>
+      <nav class="notfound-langs" aria-label="Languages">
+        {homes.map((h) => (
+          <a href={h.href} lang={h.code} dir={h.dir} hreflang={h.code} data-astro-reload>{h.native}</a>
+        ))}
+      </nav>
     </div>
   </section>
 </Base>
@@ -31,5 +40,19 @@ import Base from '../layouts/Base.astro';
 
   .slate-line {
     color: var(--crimson);
+  }
+
+  .notfound-langs {
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+    font-size: 0.95rem;
+    opacity: 0.75;
+  }
+
+  .notfound-langs a:hover {
+    color: var(--crimson);
+    opacity: 1;
   }
 </style>

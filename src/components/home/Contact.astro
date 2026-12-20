@@ -1,24 +1,28 @@
 ---
 import SectionLabel from '../SectionLabel.astro';
-import profile from '../../data/profile.json';
+import { getLocale, useT, content } from '../../i18n/t';
+
+const locale = getLocale(Astro);
+const t = useT(locale);
+const { profile } = content(locale);
 
 const credits = [
-  { role: 'Email', value: profile.contact.email, href: `mailto:${profile.contact.email}` },
-  { role: 'Phone', value: profile.contact.phone, href: `tel:${profile.contact.phone.replace(/\s/g, '')}` },
-  { role: 'Based in', value: profile.contact.location },
-  { role: 'Languages', value: profile.contact.languages.join(' · ') },
+  { role: t('contact_email'), value: profile.contact.email, href: `mailto:${profile.contact.email}`, ltr: true },
+  { role: t('contact_phone'), value: profile.contact.phone, href: `tel:${profile.contact.phone.replace(/\s/g, '')}`, ltr: true },
+  { role: t('contact_basedIn'), value: profile.contact.location },
+  { role: t('contact_languages'), value: profile.contact.languages.join(' · ') },
 ];
 ---
 
 <section class="section theme-ink contact" id="contact">
   <div class="container">
-    <SectionLabel num="07" label="Contact" />
+    <SectionLabel num="07" label={t('contact_label')} />
 
     <div class="contact-grid">
       <div class="contact-credits">
-        <h2 class="display-lg" data-split>End credits, or a new beginning.</h2>
+        <h2 class="display-lg" data-split>{t('contact_title')}</h2>
         <p class="lede contact-lede" data-reveal="rise">
-          For casting, collaborations and professional inquiries.
+          {t('contact_lede')}
         </p>
 
         <dl class="credits-list">
@@ -26,7 +30,7 @@ const credits = [
             <div class="credit-row" data-reveal="rise">
               <dt class="mono-label">{c.role}</dt>
               <dd>
-                {c.href ? <a href={c.href}>{c.value}</a> : c.value}
+                {c.href ? <a href={c.href} dir={c.ltr ? 'ltr' : undefined}>{c.value}</a> : c.value}
               </dd>
             </div>
           ))}
@@ -42,31 +46,32 @@ const credits = [
       </div>
 
       <form class="contact-form" action={profile.formspree} method="POST" data-reveal="rise">
-        <p class="mono-label form-slate">Scene 06 / Take 01 — Your Message</p>
+        <p class="mono-label form-slate">{t('contact_formSlate')}</p>
 
         <div class="field">
-          <label for="cf-name" class="mono-label">Name</label>
+          <label for="cf-name" class="mono-label">{t('contact_name')}</label>
           <input id="cf-name" type="text" name="name" required autocomplete="name" />
         </div>
 
         <div class="field">
-          <label for="cf-email" class="mono-label">Email</label>
+          <label for="cf-email" class="mono-label">{t('contact_email')}</label>
           <input id="cf-email" type="email" name="email" required autocomplete="email" />
         </div>
 
         <div class="field">
-          <label for="cf-subject" class="mono-label">Project / Subject</label>
+          <label for="cf-subject" class="mono-label">{t('contact_subject')}</label>
           <input id="cf-subject" type="text" name="subject" />
         </div>
 
         <div class="field">
-          <label for="cf-message" class="mono-label">Message</label>
+          <label for="cf-message" class="mono-label">{t('contact_message')}</label>
           <textarea id="cf-message" name="message" rows="5" required></textarea>
         </div>
 
+        <input type="hidden" name="language" value={locale} />
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="gotcha" aria-hidden="true" />
 
-        <button type="submit" class="btn form-submit">Send Message <span class="arrow">→</span></button>
+        <button type="submit" class="btn form-submit">{t('contact_send')} <span class="arrow">→</span></button>
       </form>
     </div>
   </div>
@@ -174,10 +179,14 @@ const credits = [
 
   .gotcha {
     position: absolute;
-    left: -9999px;
-    height: 0;
-    width: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    opacity: 0;
     overflow: hidden;
+    clip-path: inset(50%);
+    pointer-events: none;
   }
 
   .form-submit {
@@ -190,7 +199,11 @@ const credits = [
     }
 
     .credit-row {
-      grid-template-columns: 110px 1fr;
+      grid-template-columns: 110px minmax(0, 1fr);
+    }
+
+    .credit-row dd {
+      overflow-wrap: anywhere;
     }
   }
 </style>

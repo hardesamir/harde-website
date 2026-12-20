@@ -5,6 +5,11 @@ import SpeedInsights from '@vercel/speed-insights/astro';
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/archivo';
 import '@fontsource/space-mono';
+// other scripts: each face carries a unicode-range, so only pages in that script download it
+import '@fontsource-variable/vazirmatn';
+import '@fontsource/noto-naskh-arabic/arabic-600.css';
+import '@fontsource/noto-serif-kr/600.css';
+import '@fontsource/noto-sans-kr/400.css';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
@@ -12,8 +17,11 @@ import GrainOverlay from '../components/GrainOverlay.astro';
 import Cursor from '../components/Cursor.astro';
 import MusicToggle from '../components/MusicToggle.astro';
 import Lightbox from '../components/Lightbox.astro';
+import LangOffer from '../components/LangOffer.astro';
 import profile from '../data/profile.json';
 import { pressItems } from '../utils/press';
+import { LOCALES, alternates, localeInfo } from '../i18n/locales';
+import { getLocale, useT, names } from '../i18n/t';
 
 interface Props {
   title: string;
@@ -28,12 +36,24 @@ const ogImageUrl = new URL(ogImage, Astro.site);
 const siteUrl = Astro.site?.toString();
 const personId = `${siteUrl}#person`;
 
+// language of this page, and every language version of it (hreflang + og:locale:alternate)
+const locale = getLocale(Astro);
+const t = useT(locale);
+const { dir, og } = localeInfo[locale];
+const versions = alternates(Astro.url.pathname).map((v) => ({ ...v, url: new URL(v.href, Astro.site).toString() }));
+const englishUrl = versions.find((v) => v.code === 'en')!.url;
+// every spelling of his name, in every script, so all versions point to one person
+const allNames = [
+  ...new Set([...profile.alternateNames, ...LOCALES.flatMap((l) => [names(l).short, names(l).full])]),
+].filter((n) => n !== profile.name);
+
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   '@id': personId,
   name: profile.name,
-  alternateName: profile.alternateNames,
+  alternateName: allNames,
+  description: t('home_metaDescription'),
   jobTitle: profile.roles,
   birthDate: profile.birthDate,
   birthPlace: { '@type': 'Place', name: profile.birthPlace },
@@ -99,13 +119,15 @@ const saraSchema = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale} dir={dir}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {versions.map((v) => <link rel="alternate" hreflang={v.code} href={v.url} />)}
+    <link rel="alternate" hreflang="x-default" href={englishUrl} />
     <meta name="theme-color" content="#f2eee6" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -113,7 +135,9 @@ const saraSchema = {
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:site_name" content={names(locale).short} />
+    <meta property="og:locale" content={og} />
+    {versions.filter((v) => v.code !== locale).map((v) => <meta property="og:locale:alternate" content={v.og} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -168,6 +192,7 @@ const saraSchema = {
     <Footer />
     <MusicToggle />
     <Lightbox />
+    <LangOffer />
     <GrainOverlay />
     <Cursor />
     <Analytics />

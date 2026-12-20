@@ -1,0 +1,378 @@
+{
+  "name": {
+    "short": "Hardî Samîr",
+    "full": "Hardî Samîr Mirşîd"
+  },
+  "ui": {
+    "lang_label": "Ziman",
+    "offer_text": "Ev malper bi kurdiya kurmancî jî heye",
+    "offer_go": "Bi kurmancî bibîne",
+    "offer_dismiss": "Bigire",
+    "nav_about": "Derbarê",
+    "nav_filmography": "Fîlmografî",
+    "nav_works": "Berhem",
+    "nav_press": "Çapemenî",
+    "nav_gallery": "Galerî",
+    "nav_contact": "Têkilî",
+    "nav_mainLabel": "Navîgasyona sereke",
+    "nav_mobileLabel": "Navîgasyona mobîl",
+    "nav_menuOpen": "Menûyê veke",
+    "nav_menuClose": "Menûyê bigire",
+    "nav_themeDark": "Derbasî rûkara tarî bibe",
+    "nav_themeLight": "Derbasî rûkara ronî bibe",
+    "home_metaTitle": "{full} — Lîstikvan û Derhêner",
+    "home_metaDescription": "{full} lîstikvan û derhênerekî kurd e ji Silêmaniyê, ku şanoya kevneşopî bi sînemaya hevdem re digihîne hev. Derhênerê belgefîlma “Sara” (Xelata K-DOCS 2026, FIFDH Impact Lab, Cenevre 2027) û kurtefîlma xelatgirtî “A Halla Way”.",
+    "hero_scene": "Dîmen 01",
+    "hero_viewGallery": "Galeriyê bibîne",
+    "hero_selectedWorks": "Berhemên Bijartî",
+    "hero_scroll": "Bigerîne",
+    "about_label": "Derbarê",
+    "about_title": "Jiyanek di navbera şano û sînemayê de hatiye lîstin.",
+    "about_born": "Jidayikbûn: 1989",
+    "about_portraitAlt": "{name} — portre",
+    "letterbox_altA": "Wêneyekî sînemayî yê {name}",
+    "letterbox_altB": "Wêneyek ji pişt kamerayê",
+    "reel_label": "Fîlmografî",
+    "reel_title": "Rîla karan heta îro.",
+    "reel_hint": "Ji bo pêşve biçî bigerîne ⟶",
+    "marquee_kdocs": "Xelata K-DOCS 2026",
+    "marquee_fifdh": "FIFDH Cenevre 2027",
+    "marquee_awards": "10 Xelatên Navneteweyî",
+    "works_label": "Berhemên Bijartî",
+    "works_posterAlt": "{title} — afîş",
+    "press_label": "Çapemenî û Festîval",
+    "press_homeTitle": "Sara, ji Goyangê heta Cenevreyê.",
+    "press_allPress": "Hemû çapemenî",
+    "press_posterCaption": "Sara — ji bo FIFDH Impact Days, Cenevre 2027 hate bijartin",
+    "press_posterAlt": "Afîşa Sarayê — ji bo FIFDH Impact Days li Cenevreyê hate bijartin, yek ji 12 projeyan, Cenevre 7–9 Adar 2027. Derhêner: {name}.",
+    "gallery_label": "Galerî",
+    "gallery_teaserTitle": "Wêne û kêlî.",
+    "gallery_allPhotos": "Hemû {count} wêne",
+    "gallery_caption": "{name} — li ser sehnê û li ser setê",
+    "gallery_archiveCaption": "{name} — arşîva wêneyan",
+    "gallery_photoAlt": "Wêneyekî fotografî yê {name}",
+    "contact_label": "Têkilî",
+    "contact_title": "Tîtrajên dawiyê, an destpêkeke nû.",
+    "contact_lede": "Ji bo kasting, hevkarî û pirsên profesyonel.",
+    "contact_email": "E-name",
+    "contact_phone": "Telefon",
+    "contact_basedIn": "Cihê jiyanê",
+    "contact_languages": "Ziman",
+    "contact_formSlate": "Dîmen 06 / Kişandin 01 — Peyama Te",
+    "contact_name": "Nav",
+    "contact_subject": "Proje / Mijar",
+    "contact_message": "Peyam",
+    "contact_send": "Peyamê Bişîne",
+    "footer_email": "E-name",
+    "footer_copyright": "© {NAME} 2027",
+    "preloader_sub": "Portfolyoyeke Sînemayî",
+    "sound_label": "Deng",
+    "sound_on": "Dengê veke",
+    "sound_off": "Dengê bigire",
+    "cursor_view": "Bibîne",
+    "lightbox_close": "Bigire",
+    "lightbox_closeAria": "Nîşanderê bigire",
+    "lightbox_prev": "Paş",
+    "lightbox_next": "Pêş",
+    "lightbox_prevAria": "Ya berê",
+    "lightbox_nextAria": "Ya din",
+    "lightbox_frame": "Kadr",
+    "lightbox_openAria": "“{caption}” di nîşanderê de veke",
+    "lightbox_playAria": "“{caption}” di nîşanderê de bilîze",
+    "lightbox_group_works": "Berhemên Bijartî",
+    "lightbox_group_stills": "Wêne",
+    "lightbox_group_gallery": "Arşîva Wêneyan",
+    "lightbox_group_sara": "Sara — Afîş û Fragman",
+    "lightbox_group_portrait": "Portre",
+    "lightbox_group_press": "Çapemenî û Festîval",
+    "pressPage_metaTitle": "Çapemenî û Festîval — {full}",
+    "pressPage_metaDescription": "Nûçeyên çapemeniyê derbarê derhênerê kurd {name} û belgefîlma wî “Sara”: Xelata EBS Commissioning Pitch li K-DOCS 2026 (Koreya Başûr) û bijartina ji bo FIFDH Impact Lab 2027 (Cenevre, Swîsre).",
+    "pressPage_slate": "Dîmen 05 / Çapemenî û Festîval",
+    "pressPage_title": "ÇAPEMENÎ",
+    "pressPage_lede": "Xelat, bijartinên festîvalan û nûçeyên li ser karê {name} — ji Goyangê li Koreya Başûr heta Cenevreyê li Swîsreyê.",
+    "pressPage_kicker": "Belgefîlma dirêj · 2027 · Derhêner û berhemhêner: {name}",
+    "pressPage_filmTitle": "Sara",
+    "pressPage_tagline": "“Dema bîranîn kal dibe, laş bi bîr tîne — û huner dest bi axaftinê dike.”",
+    "pressPage_synopsis": "Sara Yusif a heft salî di bombebarana Tirkiyeyê ya li ser Qamişloyê, li Sûriyeyê, de lingê xwe yê rastê û birayê xwe winda dike. Ew bi malbata xwe ya kurd re neçar dimîne ku bireve Iraqê; emeliyatan derbas dike, fêr dibe ku bi lingekî protez bimeşe, vedigere dibistanê û dest bi wênesaziyê dike da ku bîranînên ku bi peyvan nikare bîne ziman derbibire. Hunera wê hêdî hêdî dibe dengê zarokên din ên ku ji şer bandor bûne, dema ku malbata wê li Ewropayê li penaberiyê digere.",
+    "pressPage_honourKdocs": "Xelata EBS Commissioning Pitch — K-DOCS 2026, Koreya Başûr",
+    "pressPage_honourFifdh": "Bijartina fermî — FIFDH Impact Lab 2027, Cenevre",
+    "credit_director": "Derhêner",
+    "credit_producers": "Berhemhêner",
+    "credit_coproducer": "Hevberhemhêner",
+    "credit_production": "Prodûksiyon",
+    "credit_cinematography": "Sînematografî",
+    "credit_editing": "Montaj",
+    "credit_sound": "Deng",
+    "credit_music": "Muzîk",
+    "credit_language": "Ziman",
+    "credit_productionValue": "Elsa Image (Swîsre) · Eli Image (Îran)",
+    "credit_languageValue": "Kurdî, Erebî (binnivîsên îngilîzî)",
+    "pressPage_posters": "Afîş",
+    "poster_main": "Afîşa fermî",
+    "poster_wall": "Afîşa fermî — dîwar",
+    "poster_fifdh": "FIFDH Impact Days, Cenevre 2027",
+    "poster_mainAlt": "Afîşa fermî ya Sarayê — Sara li ser asfalta qelişî rûniştiye û bi tebeşîrê lingekî xêz dike; li jor wê sernav SARA hatiye nivîsandin. Derhêner {name}; berhemhêner Elaheh Nobakht û {name}.",
+    "poster_wallAlt": "Afîşa fermî ya Sarayê — Sara li ber dîwarekî bombebarankirî yê bi xêzên wê nixumandî radiweste, firçeyek û lingê wê yê protez di destê wê de ne. Derhêner {name}; berhemhêner Elaheh Nobakht û {name}.",
+    "pressPage_trailer": "Sara — fragmana fermî",
+    "pressPage_playTrailer": "Fragmanê bilîze",
+    "pressPage_trailerStillAlt": "Sara di montajê de — kadrek ji Sara Yusif li ser ekrana montajê",
+    "galleryPage_metaTitle": "Galerî — {full}",
+    "galleryPage_metaDescription": "Wêneyên fotografî û kêliyên pişt kamerayê ji karên şano û ekranê yên lîstikvan û derhênerê kurd {full}.",
+    "galleryPage_slate": "Dîmen 05 / Arşîva Wêneyan",
+    "galleryPage_title": "GALERÎ",
+    "galleryPage_lede": "Wêne û kêlî — li ser sehnê, li ser setê û di navbera kişandinan de."
+  },
+  "content": {
+    "profile": {
+      "tagline": "Lîstikvan û Derhêner",
+      "heroDescription": "Formên kevneşopî yên şanoyê bi teknîkên sînemayî yên hevdem re digihîne hev; xwe ji bo vegotina çanda kurdî û çîrokbêjiya resen terxan kiriye.",
+      "roles": [
+        "Lîstikvan",
+        "Derhêner"
+      ],
+      "location": "Silêmanî, Herêma Kurdistanê, Iraq",
+      "birthPlace": "Kerkûk, Kurdistan",
+      "bio": [
+        "Hardî Samîr Mirşîd lîstikvan û derhênerekî jêhatî ye ku di 31ê Çileya Paşîn a 1989an de li Kerkûkê, Kurdistan, ji dayik bûye. Rêwîtiya wî ya hunerî bi mezûnbûna wî ji Enstîtuya Hunerên Bedew a Silêmaniyê di sala 2009an de dest pê kir; li wir di lîstikvaniyê de pispor bû û bingeha wan jêhatîbûnan danî ku paşê kariyera wî ya di hunerên performansê de diyar kirin.",
+        "Piştî mezûnbûnê, Mirşîd xwe wekî kesayetiyeke navdar a şano û sînemaya kurdî da nasîn. Di nav performansên wî yên şanoyê yên berbiçav de rolên sereke di berhemên bi nav û deng ên wekî “Shalir” û “Romeo û Jûlyet” de hene, ku pirrengiya wî û girêdana wî ya bi berhemên dramatîk ên klasîk re nîşan didin.",
+        "Di sala 2016an de Mirşîd pratîka xwe ya hunerî berfireh kir û dest bi xwendina bilind a sînemayê kir; di sala 2020an de bi pisporiya derhêneriyê mezûn bû. Karê wî girêdaneke kûr bi vegotina çanda kurdî û çîrokbêjiyê re nîşan dide û wî wekî beşdarekî girîng ê pêşketina berdewam a vegotina hunerî ya kurdî, hem li herêmê hem jî li qada navneteweyî, bi cih dike.",
+        "Karê wî yê herî dawî Sara ye, belgefîlmeke dirêj ku wî derhênerî kiriye û bi Elaheh Nobakht re ji bo şirketa swîsrî Elsa Image berhem aniye. Fîlm li pey Sara Yusif diçe, keçeke kurd ji Qamişloyê ku di sala 2019an de di bombebarana Tirkiyeyê de lingê xwe yê rastê winda kir û niha wekî penaber li Silêmaniyê dijî û bi wênesaziyê zarokatiya xwe ji nû ve ava dike. Sara li K-DOCS 2026 li Koreya Başûr Xelata EBS Commissioning Pitch wergirt û ji bo FIFDH Impact Lab 2027 li Festîval û Foruma Navneteweyî ya Fîlman li ser Mafên Mirovan li Cenevreyê, Swîsre, hate bijartin."
+      ],
+      "education": [
+        {
+          "title": "Enstîtuya Hunerên Bedew a Silêmaniyê",
+          "detail": "Pisporiya Lîstikvaniyê"
+        },
+        {
+          "title": "Xwendina Bilind a Sînemayê",
+          "detail": "Pisporiya Derhêneriyê"
+        }
+      ],
+      "languages": [
+        "Kurdî",
+        "Erebî",
+        "Îngilîzî"
+      ]
+    },
+    "letterboxes": [
+      "Li ser sehnê û li ser setê — Kurdistan",
+      "Ziman — Kurdî · Erebî · Îngilîzî"
+    ],
+    "works": [
+      {
+        "key": "“Sara”",
+        "title": "“Sara”",
+        "year": "2027",
+        "role": "Derhêner û Berhemhêner",
+        "award": "Xelata K-DOCS 2026",
+        "text": "Belgefîlmeke dirêj li ser keçeke kurd a ku di bombebarana Tirkiyeyê de lingê xwe winda kiriye û bi wênesaziyê zarokatiya xwe ji nû ve ava dike. Xwediya Xelata EBS Commissioning Pitch a K-DOCS 2026 (Koreya Başûr); ji bo FIFDH Impact Lab 2027 li Cenevreyê hate bijartin. Berhemhêner: Hardî Samîr û Elaheh Nobakht (Elsa Image, Swîsre)."
+      },
+      {
+        "key": "“A Halla Way”",
+        "title": "“A Halla Way”",
+        "year": "2020",
+        "role": "Derhêner",
+        "award": "10 Xelatên Navneteweyî",
+        "text": "Kurtefîlmeke xelatgirtî ku li qada navneteweyî hate naskirin. Projeya mezûnbûnê ya derhêneriyê ku teknîkên nûjen ên çîrokbêjiyê nîşan dide."
+      },
+      {
+        "key": "“Lovers Die Standing”",
+        "title": "“Lovers Die Standing”",
+        "year": "Fîlma Dirêj",
+        "role": "Lîstikvan",
+        "award": "",
+        "text": "Performansek di fîlmeke dirêj de ku pirrengiya dramatîk di sînemaya kurdî de nîşan dide. Beşdariyeke girîng di pêşketina fîlmçêkirina kurdî ya hevdem de."
+      }
+    ],
+    "filmography": [
+      {
+        "key": "Sara",
+        "title": "Sara",
+        "type": "Belgefîlma Dirêj",
+        "role": "Derhêner û Berhemhêner",
+        "note": "Keçeke kurd a ku di bombebarana Tirkiyeyê de lingê xwe winda kiriye, bi hunerê zarokatiya xwe ji nû ve ava dike. Berhemhêner: Hardî Samîr û Elaheh Nobakht (Elsa Image, Swîsre). FIFDH Impact Lab 2027, Cenevre.",
+        "awards": "Xelata EBS Commissioning Pitch · K-DOCS 2026"
+      },
+      {
+        "key": "Shalir",
+        "title": "Shalir",
+        "type": "Şano",
+        "role": "Rola Sereke",
+        "note": "Berhemeke şanoyê ya bi nav û deng û performanseke destpêkê ya diyarker di şanoya kurdî de.",
+        "awards": ""
+      },
+      {
+        "key": "Romeo and Juliet",
+        "title": "Romeo û Jûlyet",
+        "type": "Şano",
+        "role": "Rola Sereke",
+        "note": "Dramayeke klasîk ku pirrengî û girêdana bi berhemên klasîk re nîşan dide.",
+        "awards": ""
+      },
+      {
+        "key": "Macbeth",
+        "title": "Makbet",
+        "type": "Şano",
+        "role": "Lîstikvan",
+        "note": "Trajediyeke Shakespeare ku di şanoya kurdî de hatiye lîstin.",
+        "awards": ""
+      },
+      {
+        "key": "Lovers Die Standing",
+        "title": "Lovers Die Standing",
+        "type": "Fîlma Dirêj",
+        "role": "Lîstikvan",
+        "note": "Performansek di fîlmeke dirêj de ku pirrengiya dramatîk di sînemaya kurdî ya hevdem de nîşan dide.",
+        "awards": ""
+      },
+      {
+        "key": "Television",
+        "title": "Televizyon",
+        "type": "Rêzefîlm",
+        "role": "Lîstikvan",
+        "note": "Germiyan û Kwêstan · Rebab · Xurbet · Akamî Nihênîyekanim · Çepey Rabirdû",
+        "awards": ""
+      },
+      {
+        "key": "The Scream of Silence",
+        "title": "The Scream of Silence",
+        "type": "Kurtefîlm",
+        "role": "Lîstikvan",
+        "note": "Kurtefîlmeke kurdî bi derhêneriya Srwsht Abarash.",
+        "awards": ""
+      },
+      {
+        "key": "Seven Short Films",
+        "title": "Heft Kurtefîlm",
+        "type": "Kurtefîlm",
+        "role": "Lîstikvan",
+        "note": "Piştgirîkirina sînemaya kurdî ya serbixwe di heft kurtefîlman de.",
+        "awards": ""
+      },
+      {
+        "key": "A HallaWay",
+        "title": "A HallaWay",
+        "type": "Derhênerî",
+        "role": "Derhêner",
+        "note": "Projeya mezûnbûnê ya derhêneriyê bi teknîkên nûjen ên çîrokbêjiyê.",
+        "awards": "10 Xelatên Navneteweyî"
+      }
+    ],
+    "pressGroups": [
+      {
+        "key": "korea",
+        "label": "Koreya Başûr — K-DOCS 2026",
+        "blurb": "Xelata EBS Commissioning Pitch, Festîvala K-DOCS 2026 (Goyang, 26–29 Tebax 2026)."
+      },
+      {
+        "key": "geneva",
+        "label": "Cenevre — FIFDH 2027",
+        "blurb": "Ji bo Impact Lab a Festîval û Foruma Navneteweyî ya Fîlman li ser Mafên Mirovan hate bijartin, Cenevre (7–9 Adar 2027)."
+      },
+      {
+        "key": "profile",
+        "label": "Profîl û lîste",
+        "blurb": "Danegehên fermî yên fîlman û rûpelên berhemhêner."
+      },
+      {
+        "key": "social",
+        "label": "Li ser medyaya civakî",
+        "blurb": "Daxuyaniyên festîvalan û berhemhêneran."
+      }
+    ],
+    "press": [
+      {
+        "url": "https://elsa-image.com/sara-wins-the-ebs-commissioning-pitch-award-at-k-docs-2026/",
+        "summary": "Sara, bi derhêneriya Hardî Samîr û berhemhêneriya Hardî Samîr û Elaheh Nobakht, li K-DOCS 2026, yek ji platformên sereke yên pîşesaziya belgefîlman a Koreya Başûr, Xelata EBS Commissioning Pitch werdigire."
+      },
+      {
+        "url": "https://en.kdocs.co.kr/315",
+        "summary": "Kurteçîrok, sînopsîs û gotina derhêner a Sarayê, bi jiyannameyên derhêner-berhemhêner Hardî Samîr û berhemhêner Elaheh Nobakht re."
+      },
+      {
+        "url": "https://kdocs.co.kr/276",
+        "summary": "Rûpela projeya Sarayê ya K-DOCS bi zimanê koreyî, bi derhêneriya Hardî Samîr (하르데 사미르)."
+      },
+      {
+        "url": "https://en.kdocs.co.kr/QnA/?bmode=view&idx=172792993",
+        "summary": "Daxuyaniya fermî ya ku Sarayê di nav pênc projeyên ji bo EBS Commissioning Pitch 2026 hatine bijartin de bi nav dike."
+      },
+      {
+        "url": "https://en.kdocs.co.kr/QnA/?bmode=view&idx=173620606",
+        "summary": "Daxuyaniya fermî ya xelatên pitchê yên 2026an, ku di Merasîma Xelatan a K-DOCS de di 28ê Tebaxa 2026an de hatin dayîn."
+      },
+      {
+        "url": "https://kdocs.co.kr/QnA/?bmode=view&idx=173620531",
+        "summary": "Daxuyaniya bi zimanê koreyî ya xelatgirên K-DOCS 2026."
+      },
+      {
+        "url": "https://en.kdocs.co.kr/ebs-commissioning-2026",
+        "summary": "Bernameya EBS Commissioning Pitch, ku projeyên wê yên bijartî di Docuprime, beşa belgefîlman a EBS, de têne weşandin."
+      },
+      {
+        "url": "https://fifdh.org/en/pro/news/impact-lab-2027-selection/",
+        "summary": "Sara yek ji 12 projeyên belgefîlman e ku ji seranserê cîhanê ji bo Impact Lab a Festîval û Foruma Navneteweyî ya Fîlman li ser Mafên Mirovan li Cenevreyê hatine bijartin; pêşkêşkirin 7–9 Adar 2027."
+      },
+      {
+        "url": "https://fifdh.org/en/pro/catalogue/2027/sara/",
+        "summary": "Sînopsîs û navên ekîba Sarayê di kataloga fîlmên bandorê ya FIFDH de: derhêner Hardî Samîr, berhemhêner Hardî Samîr û Elaheh Nobakht, hevberhemhêner Saeed Sheidi Tekmedash (Elsa Image)."
+      },
+      {
+        "url": "https://fifdh.org/en/pro/impact-days-catalogue/",
+        "summary": "Kataloga FIFDH ji bo NGO, rêxistinên navneteweyî û fînanserên bandorê, ku Sarayê di nav projeyên Impact Days 2027 de nîşan dide."
+      },
+      {
+        "url": "https://cineuropa.org/en/newsdetail/496403/",
+        "summary": "“Di Sarayê de, Hardî Samîr li pey keçeke kurd diçe ku di bombebarana Tirkiyeyê de li bakurê Sûriyeyê lingê xwe yê rastê winda dike û hewl dide zarokatiya xwe ji nû ve ava bike, dema ku malbata wê li Ewropayê li penaberiyê digere.”"
+      },
+      {
+        "url": "https://cineuropa.org/en/cfocusnewsdetail/1692/496403/",
+        "summary": "Heman rapora Cineuropa di beşa wê ya taybet a Swîsreyê de, ku Sara (Swîsre/Iraq) tê de cih digire."
+      },
+      {
+        "url": "https://www.moderntimes.review/fifdh-impact-lab-2027/",
+        "summary": "“Sara ya Hardî Samîr li pey keçeke penaber a kurd diçe ku di bombebarana Tirkiyeyê de li bakurê Sûriyeyê lingê xwe yê rastê winda kiriye. Ew dîsa fêrî meşê dibe û xwe bi hunerê derdibire.”"
+      },
+      {
+        "url": "https://businessdoceurope.com/fifdh-impact-lab-2027-selection-announcement/",
+        "summary": "Nick Cunningham 12 projeyên ku ji bo Impact Days 2027 a Cenevreyê hatine bijartin radigihîne, di nav wan de Sara ya Hardî Samîr: keçeke kurd a ku di bombebarana Tirkiyeyê de lingê xwe yê rastê winda kiriye dîsa fêrî meşê dibe û xwe bi hunerê derdibire. Mijar: mafên zarokan, seqetî, koç û penaber."
+      },
+      {
+        "url": "https://www.swissfilms.ch/en/person/harde-samir/d99541adeb5d4f69b3d724889a056c16",
+        "summary": "Profîla fermî di danegeha Swiss Films de."
+      },
+      {
+        "url": "https://www.swissfilms.ch/en/movie/sara/071c44edb9c8479893ac7a3af1808f65",
+        "summary": "Ekîb, sînopsîs û fragmana Sarayê, belgefîlmeke swîsrî ku Elsa Image berhem aniye."
+      },
+      {
+        "url": "https://elsa-image.com/title-item/sara/",
+        "summary": "Rûpela berhemhêner a Sarayê: “Dema bîranîn kal dibe, laş bi bîr tîne — û huner dest bi axaftinê dike.”"
+      },
+      {
+        "url": "https://elsa-image.com/name-item/harde-samir/",
+        "summary": "Profîla derhêner li Elsa Image, şirketa prodûksiyonê ya swîsrî ku li pişt Sarayê ye."
+      },
+      {
+        "url": "https://www.imdb.com/name/nm11764274/",
+        "summary": "Rolên lîstikvaniyê, di nav de The Scream of Silence (2019)."
+      },
+      {
+        "url": "https://www.instagram.com/p/DcN0Ty1E9zx/",
+        "summary": "K-DOCS pênc projeyên ku ji bo EBS Commissioning Pitch 2026 hatine bijartin radigihîne."
+      },
+      {
+        "url": "https://www.instagram.com/p/Dc2KB0rk-u1/",
+        "summary": "K-DOCS projeyên xelatgir ên 2026an pêşkêş dike."
+      },
+      {
+        "url": "https://www.instagram.com/p/DehcRN7Duiq/",
+        "summary": "Cineuropa hemû bijartina Impact Lab 2027 pêşkêş dike."
+      },
+      {
+        "url": "https://www.instagram.com/elsa.image.film/",
+        "summary": "Daxuyaniyên berhemhênerên Sarayê, di nav de bijartina wê ji bo FIFDH Impact Lab 2027."
+      }
+    ]
+  }
+}

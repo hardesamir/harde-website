@@ -1,0 +1,168 @@
+---
+/*
+ * Language menu in the nav: globe + current code; opens a list of the 10 languages in their
+ * own names, each linking to this same page in that language. Language changes are full page
+ * loads (data-astro-reload) so direction, fonts and the persisted Sound button all switch cleanly.
+ */
+import { getLocale, useT } from '../i18n/t';
+import { alternates } from '../i18n/locales';
+
+const locale = getLocale(Astro);
+const t = useT(locale);
+const versions = alternates(Astro.url.pathname);
+---
+
+<details class="lang-switch" data-lang-switch>
+  <summary class="lang-current" aria-label={t('lang_label')}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"></path>
+    </svg>
+    <span class="lang-code">{locale.toUpperCase()}</span>
+  </summary>
+  <ul class="lang-list" role="list">
+    {versions.map((v) => (
+      <li>
+        <a
+          href={v.href}
+          hreflang={v.code}
+          lang={v.code}
+          dir={v.dir}
+          data-astro-reload
+          data-lang-link={v.code}
+          aria-current={v.code === locale ? 'true' : undefined}
+        >
+          <span class="lang-native">{v.native}</span>
+          <span class="lang-tag" aria-hidden="true">{v.code.toUpperCase()}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+
+<style>
+  .lang-switch {
+    position: relative;
+  }
+
+  .lang-current {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 38px;
+    padding: 0 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    transition: border-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .lang-current::-webkit-details-marker {
+    display: none;
+  }
+
+  .lang-current:hover,
+  .lang-switch[open] .lang-current {
+    border-color: var(--crimson);
+    color: var(--crimson);
+  }
+
+  .lang-current svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* the list is a small ink "slate" in both themes */
+  .lang-list {
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    inset-inline-end: 0;
+    z-index: 9100;
+    min-width: 15rem;
+    margin: 0;
+    padding: 0.5rem;
+    list-style: none;
+    background: #12100e;
+    color: #f2eee6;
+    border: 1px solid rgba(242, 238, 230, 0.14);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    animation: lang-in 0.35s var(--ease-out);
+  }
+
+  @keyframes lang-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+
+  .lang-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    border-radius: 2px;
+    transition: background-color 0.25s, color 0.25s;
+  }
+
+  .lang-list a:hover,
+  .lang-list a:focus-visible {
+    background: rgba(242, 238, 230, 0.07);
+    color: #fff;
+  }
+
+  .lang-list a[aria-current='true'] {
+    color: var(--crimson);
+  }
+
+  /* language names use the device's own fonts: no page downloads another script's
+     web font just to list it in this menu */
+  .lang-native {
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  .lang-switch:not([open]) .lang-list {
+    display: none;
+  }
+
+  .lang-tag {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    opacity: 0.5;
+  }
+</style>
+
+<script>
+  // one set of document listeners for every page: close on outside click / Escape,
+  // and remember a deliberate language choice (so the "also in your language" note stays away)
+  const current = () => document.querySelector<HTMLDetailsElement>('[data-lang-switch]');
+
+  document.addEventListener('click', (e) => {
+    const box = current();
+    const target = e.target as Element;
+    const link = target.closest?.<HTMLAnchorElement>('[data-lang-link]');
+    if (link) {
+      try {
+        localStorage.setItem('hs-lang', link.dataset.langLink!);
+      } catch {}
+    }
+    if (box?.open && !box.contains(target)) box.open = false;
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const box = current();
+    if (e.key === 'Escape' && box?.open) {
+      box.open = false;
+      box.querySelector('summary')?.focus();
+    }
+  });
+</script>

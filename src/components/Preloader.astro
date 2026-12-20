@@ -1,12 +1,18 @@
 ---
-import profile from '../data/profile.json';
+import { getLocale, useT, names } from '../i18n/t';
+import { localeInfo } from '../i18n/locales';
+
+const locale = getLocale(Astro);
+const t = useT(locale);
+const name = names(locale).full;
+const display = localeInfo[locale].dir === 'rtl' ? name : name.toLocaleUpperCase(locale);
 ---
 
 <div class="preloader" data-preloader aria-hidden="true">
   <div class="preloader-inner">
     <p class="mono-label preloader-count" data-preloader-count>00</p>
-    <p class="preloader-name" data-preloader-name>{profile.name.toUpperCase()}</p>
-    <p class="mono-label preloader-sub">A Portfolio Feature</p>
+    <p class="preloader-name" data-preloader-name>{display}</p>
+    <p class="mono-label preloader-sub">{t('preloader_sub')}</p>
   </div>
 </div>
 

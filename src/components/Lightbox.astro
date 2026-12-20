@@ -9,21 +9,71 @@
  *
  * Swipe, pinch-zoom and keyboard handling come from PhotoSwipe; the look is ours:
  * screening-room black, letterbox bars, a frame counter and a 35mm filmstrip.
+ *
+ * Labels come from the page's language (rendered below as JSON). On right-to-left pages
+ * the reel runs right to left: the items are reversed for PhotoSwipe, so swiping right,
+ * the ← key and the left-hand button all move forward, and the first frame sits at the
+ * right end of the filmstrip.
  */
+import { getLocale, useT } from '../i18n/t';
+
+const t = useT(getLocale(Astro));
+const strings = {
+  close: t('lightbox_close'),
+  closeAria: t('lightbox_closeAria'),
+  prev: t('lightbox_prev'),
+  next: t('lightbox_next'),
+  prevAria: t('lightbox_prevAria'),
+  nextAria: t('lightbox_nextAria'),
+  frame: t('lightbox_frame'),
+  groups: {
+    works: t('lightbox_group_works'),
+    stills: t('lightbox_group_stills'),
+    gallery: t('lightbox_group_gallery'),
+    sara: t('lightbox_group_sara'),
+    portrait: t('lightbox_group_portrait'),
+  } as Record<string, string>,
+};
 ---
+
+<script type="application/json" data-lb-i18n set:html={JSON.stringify(strings)} />
 
 <script>
   import PhotoSwipe from 'photoswipe';
   import type { SlideData } from 'photoswipe';
   import 'photoswipe/style.css';
 
-  const GROUP_TITLES: Record<string, string> = {
-    works: 'Selected Works',
-    stills: 'Stills',
-    gallery: 'Stills Archive',
-    sara: 'Sara — Posters & Trailer',
-    portrait: 'Portrait',
+  interface Strings {
+    close: string;
+    closeAria: string;
+    prev: string;
+    next: string;
+    prevAria: string;
+    nextAria: string;
+    frame: string;
+    groups: Record<string, string>;
+  }
+
+  const FALLBACK: Strings = {
+    close: 'Close',
+    closeAria: 'Close viewer',
+    prev: 'Prev',
+    next: 'Next',
+    prevAria: 'Previous',
+    nextAria: 'Next',
+    frame: 'Frame',
+    groups: {},
   };
+
+  /** labels in the current page's language */
+  function strings(): Strings {
+    try {
+      const el = document.querySelector('[data-lb-i18n]');
+      return { ...FALLBACK, ...JSON.parse(el?.textContent || '{}') };
+    } catch {
+      return FALLBACK;
+    }
+  }
 
   type Item = SlideData & { caption: string; thumb: string; video?: string };
 
@@ -86,29 +136,36 @@
       if (a === link) start = i;
     });
 
+    // right-to-left reel: reverse so PhotoSwipe's "next" (swipe left, → key) is the reader's "previous"
+    if (document.documentElement.dir === 'rtl') {
+      items.reverse();
+      start = items.length - 1 - start;
+    }
     return { group, items, start };
   }
 
-  function chromeHtml(title: string, items: Item[]) {
+  function chromeHtml(title: string, items: Item[], L: Strings, rtl: boolean) {
+    const total = items.length;
+    const shown = (i: number) => (rtl ? total - i : i + 1); // frame number as the reader counts it
     const strip = items
       .map(
         (it, i) =>
-          `<button type="button" class="lb-frame${it.video ? ' lb-frame--video' : ''}" data-index="${i}" aria-label="Frame ${i + 1}${it.caption ? ': ' + esc(it.caption) : ''}">` +
+          `<button type="button" class="lb-frame${it.video ? ' lb-frame--video' : ''}" data-index="${i}" aria-label="${esc(L.frame)} ${shown(i)}${it.caption ? ': ' + esc(it.caption) : ''}">` +
           (it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy" decoding="async">` : '') +
           `</button>`
       )
       .join('');
     return {
       top: `
-        <p class="lb-slate"><span class="lb-rec" aria-hidden="true"></span><span>${esc(title)}</span></p>
-        <p class="lb-counter" aria-live="polite"><span class="lb-index">01</span><span class="lb-sep">/</span><span class="lb-total">${pad2(items.length)}</span></p>
-        <button type="button" class="lb-close" aria-label="Close viewer"><span class="lb-close-text">Close</span><span class="lb-x" aria-hidden="true"></span></button>`,
+        <p class="lb-slate"><span class="lb-rec" aria-hidden="true"></span><span dir="auto">${esc(title)}</span></p>
+        <p class="lb-counter" aria-live="polite" dir="ltr"><span class="lb-index">01</span><span class="lb-sep">/</span><span class="lb-total">${pad2(total)}</span></p>
+        <button type="button" class="lb-close" aria-label="${esc(L.closeAria)}"><span class="lb-close-text">${esc(L.close)}</span><span class="lb-x" aria-hidden="true"></span></button>`,
       bottom: `
         <div class="lb-progress" aria-hidden="true"><span></span></div>
         <div class="lb-row">
-          <button type="button" class="lb-nav lb-prev" aria-label="Previous"><span aria-hidden="true">←</span><span class="lb-nav-text">Prev</span></button>
-          <p class="lb-caption"></p>
-          <button type="button" class="lb-nav lb-next" aria-label="Next"><span class="lb-nav-text">Next</span><span aria-hidden="true">→</span></button>
+          <button type="button" class="lb-nav lb-prev" aria-label="${esc(rtl ? L.nextAria : L.prevAria)}"><span aria-hidden="true">←</span><span class="lb-nav-text">${esc(rtl ? L.next : L.prev)}</span></button>
+          <p class="lb-caption" dir="auto"></p>
+          <button type="button" class="lb-nav lb-next" aria-label="${esc(rtl ? L.prevAria : L.nextAria)}"><span class="lb-nav-text">${esc(rtl ? L.prev : L.next)}</span><span aria-hidden="true">→</span></button>
         </div>
         <div class="lb-strip">${strip}</div>`,
     };
@@ -133,8 +190,10 @@
     const { group, items, start } = collect(link);
     if (!items.length) return;
     const single = items.length === 1;
-    const title = link.dataset.lbTitle || GROUP_TITLES[group] || group.replace(/-/g, ' ');
-    const chrome = chromeHtml(title, items);
+    const L = strings();
+    const rtl = document.documentElement.dir === 'rtl';
+    const title = link.dataset.lbTitle || L.groups[group] || group.replace(/-/g, ' ');
+    const chrome = chromeHtml(title, items, L, rtl);
 
     pswp?.destroy();
     const p = new PhotoSwipe({
@@ -152,8 +211,8 @@
       close: false,
       zoom: false,
       counter: false,
-      closeTitle: 'Close',
-      mainClass: `lb${single ? ' lb--single' : ''}`,
+      closeTitle: L.close,
+      mainClass: `lb${single ? ' lb--single' : ''}${rtl ? ' lb--rtl' : ''}`,
       paddingFn: (viewport) => {
         const b = barSizes(viewport.x, viewport.y, single);
         return { top: b.top, bottom: b.bottom, left: b.side, right: b.side };
@@ -202,13 +261,14 @@
       const i = p.currIndex;
       const total = p.getNumItems();
       const item = items[i];
-      root.querySelector('.lb-index')!.textContent = pad2(i + 1);
+      const shown = rtl ? total - i : i + 1;
+      root.querySelector('.lb-index')!.textContent = pad2(shown);
       const cap = root.querySelector<HTMLElement>('.lb-caption')!;
       cap.classList.remove('is-in');
       cap.textContent = item?.caption || '';
       void cap.offsetWidth; // restart the caption fade
       cap.classList.add('is-in');
-      root.querySelector<HTMLElement>('.lb-progress span')!.style.transform = `scaleX(${(i + 1) / total})`;
+      root.querySelector<HTMLElement>('.lb-progress span')!.style.transform = `scaleX(${shown / total})`;
       const strip = root.querySelector<HTMLElement>('.lb-strip');
       strip?.querySelectorAll('.lb-frame').forEach((f, fi) => {
         f.classList.toggle('is-active', fi === i);
@@ -658,6 +718,38 @@
   .pswp.lb.lb--compact .lb-row {
     min-height: 0;
     height: calc(var(--lb-bottom) - 1px);
+  }
+
+  /* ---------- right-to-left pages ----------
+     PhotoSwipe itself runs left to right (the items are reversed in the script);
+     the top bar mirrors and the progress line fills from the right. */
+  .pswp.lb {
+    direction: ltr;
+  }
+
+  /* reversed reel: frames pack to the right so the first one sits at the right end
+     (margin-inline-start: auto, not justify-content, keeps the strip scrollable) */
+  .pswp.lb--rtl .lb-strip > :first-child {
+    margin-inline-start: auto;
+  }
+
+  .pswp.lb--rtl .pswp__lb-top {
+    direction: rtl;
+  }
+
+  .pswp.lb--rtl .lb-progress span {
+    transform-origin: right center;
+  }
+
+  /* Arabic script and Hangul: no letter-spacing or capitals in the bar labels */
+  :is(:lang(ar), :lang(fa), :lang(ckb), :lang(ko)) .pswp.lb :is(.lb-slate, .lb-close, .lb-nav, .lb-caption) {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  :is(:lang(ar), :lang(fa), :lang(ckb)) .pswp.lb :is(.lb-slate, .lb-close, .lb-nav, .lb-caption) {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
   }
 
   @media (prefers-reduced-motion: reduce) {

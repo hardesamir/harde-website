@@ -1,25 +1,27 @@
 ---
 import { Image } from 'astro:assets';
 import SectionLabel from '../SectionLabel.astro';
-import profile from '../../data/profile.json';
-import homepage from '../../data/homepage.json';
 import { resolveImage } from '../../utils/images';
 import { lightboxAttrs } from '../../utils/lightbox';
+import { getLocale, useT, content } from '../../i18n/t';
 
+const locale = getLocale(Astro);
+const t = useT(locale);
+const { profile, homepage } = content(locale);
 const portrait = resolveImage(homepage.portrait);
-const portraitLink = await lightboxAttrs(portrait, 'portrait', `${profile.name} — b. 1989, ${profile.birthPlace}`);
+const portraitLink = await lightboxAttrs(portrait, 'portrait', `${profile.name} — ${t('about_born')}, ${profile.birthPlace}`, locale);
 ---
 
 <section class="section about" id="about">
   <div class="container">
-    <SectionLabel num="02" label="About" />
+    <SectionLabel num="02" label={t('about_label')} />
 
     <div class="about-grid">
       <div class="about-portrait" data-reveal="wipe">
         <a {...portraitLink} class="portrait-open">
           <Image
             src={portrait}
-            alt={`${profile.name} — portrait`}
+            alt={t('about_portraitAlt', { name: profile.name })}
             widths={[480, 720, 960]}
             sizes="(max-width: 900px) 100vw, 40vw"
             formats={['avif', 'webp']}
@@ -27,12 +29,12 @@ const portraitLink = await lightboxAttrs(portrait, 'portrait', `${profile.name} 
           />
         </a>
         <p class="mono-label portrait-caption">
-          b. 1989 — {profile.birthPlace}
+          {t('about_born')} — {profile.birthPlace}
         </p>
       </div>
 
       <div class="about-text">
-        <h2 class="display-lg" data-split>A life staged between theatre and cinema.</h2>
+        <h2 class="display-lg" data-split>{t('about_title')}</h2>
         {profile.bio.map((para) => (
           <p data-reveal="rise">{para}</p>
         ))}
