@@ -1,7 +1,7 @@
-# Harde Samir Murshid — https://hardesamir.com
+# Harde Samir Murshid — https://www.hardesamir.com
 # Search engines and AI assistants are welcome to read and cite this site.
-# A Markdown summary for language models is at https://hardesamir.com/llms.txt
-# (full version: https://hardesamir.com/llms-full.txt).
+# A Markdown summary for language models is at https://www.hardesamir.com/llms.txt
+# (full version: https://www.hardesamir.com/llms-full.txt).
 
 User-agent: *
 Allow: /
@@ -30,4 +30,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /oauth/
 
-Sitemap: https://hardesamir.com/sitemap-index.xml
+Sitemap: https://www.hardesamir.com/sitemap-index.xml

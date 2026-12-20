@@ -6,7 +6,7 @@ import vercel from '@astrojs/vercel';
 const locales = { en: 'en', ckb: 'ckb', kmr: 'kmr', ar: 'ar', fa: 'fa', fr: 'fr', es: 'es', de: 'de', it: 'it', ko: 'ko' };
 
 export default defineConfig({
-  site: 'https://hardesamir.com',
+  site: 'https://www.hardesamir.com',
   // the sitemap lists every language version of each page as an alternate
   integrations: [sitemap({ i18n: { defaultLocale: 'en', locales } })],
   // static site + serverless /oauth endpoints for the /admin CMS login

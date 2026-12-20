@@ -7,7 +7,7 @@ import { names } from '../i18n/t';
 // Builds the Markdown served at /llms.txt (summary) and /llms-full.txt (everything),
 // following the llmstxt.org format, from the same JSON the site and CMS use.
 
-const site = 'https://hardesamir.com';
+const site = 'https://www.hardesamir.com';
 
 function header(): string[] {
   return [
