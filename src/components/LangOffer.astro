@@ -155,10 +155,17 @@ const fallbackDismiss = en.ui['offer_dismiss'];
     transform: rotate(-45deg);
   }
 
-  /* clear the Sound button on phones */
+  /* phones: the bottom of the first screen holds the hero buttons and the Sound
+     button, so the note drops in just under the nav instead */
   @media (max-width: 700px) {
     .lang-offer {
-      bottom: 4.5rem;
+      top: 4.75rem;
+      bottom: auto;
+      transform: translateY(-12px);
+    }
+
+    .lang-offer.is-in {
+      transform: none;
     }
   }
 </style>
